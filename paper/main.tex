@@ -1,0 +1,730 @@
+% Model ID: GPT-6 (exact ID unavailable)
+% Standalone source. Compile with pdfLaTeX until references stabilize.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Derivative sums for a Ramanujan-type series and Sun's Conjecture 5.24}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\usepackage[hmargin=1.34in,vmargin=1.22in]{geometry}
+\raggedbottom
+\begin{document}
+
+\title[Derivative sums and Sun's Conjecture 5.24]{Derivative sums for a Ramanujan-type series\\
+and Sun's Conjecture 5.24}
+\subjclass[2020]{Primary 33C20, Secondary 11M06, 33C45}
+\keywords{Ramanujan-type series, Wilf--Zeilberger pair, derivative sums,
+Legendre polynomials, Riemann zeta function}
+\date{}
+
+\begin{abstract}
+We present an AI-generated proof candidate for the five derivative
+identities in Conjecture 5.24 of Zhi-Wei Sun. Independent human review
+is pending.
+The sum of the translates of the underlying gamma quotient has expansion
+$12/\pi^2-6t^2+8\pi^2t^4-252\zeta(3)t^5+O(t^6)$.
+A Wilf--Zeilberger pair relates this sum to the alternating series in
+Sun's Conjecture 5.13. We evaluate a nonzero boundary term by the discrete Laplace method.
+The remaining boundary terms contribute $84\zeta(3)$ to the fifth
+Taylor coefficient. We also derive the required expansion of the alternating
+series by evaluating a finite part with Legendre polynomials.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In his list of conjectural series identities, Sun \cite{Sun} asks for
+the sums of the first five derivatives of
+\begin{equation}\label{eq:g}
+ \begin{aligned}
+ g(x)&=\frac{P(x)}{6x+1}B(x),\qquad P(x)=92x^3+54x^2+12x+1,\\
+ B(x)&=\frac{\Gamma(2x+1)^8\Gamma(3x+1)}
+ {256^x\Gamma(x+1)^{13}\Gamma(6x+1)},\qquad x>-\tfrac16 .
+ \end{aligned}
+\end{equation}
+Here $g$ is the function $g_{24}$ of \cite[Conjecture 5.24]{Sun}.
+The value of the undifferentiated series, $12/\pi^2$, was conjectured by Sun
+and proved by Au \cite[Example VIII]{Au}, as noted in
+\cite[Remark 5.24]{Sun}. Uzuno\u{g}lu
+\cite[\S6.3 and Table~1]{Uz} outlined the evaluations of the first
+two derivative sums and listed the next three as open.
+We obtain all five by studying the translates of the series.
+
+\begin{theorem}\label{thm:main}
+The function $S(t)=\sum_{n=0}^{\infty}g(n+t)$ is holomorphic near $0$ and
+\begin{equation}\label{eq:main}
+ S(t)=\frac{12}{\pi^2}-6t^2+8\pi^2t^4-252\zeta(3)t^5+O(t^6).
+\end{equation}
+In particular, the sums in \cite[(5.37)--(5.38)]{Sun} converge absolutely
+and satisfy
+\begin{equation}\label{eq:sums}
+ \left(\sum_{n=0}^{\infty}g^{(j)}(n)\right)_{j=1}^5
+ =\bigl(0,-12,0,192\pi^2,-30240\zeta(3)\bigr).
+\end{equation}
+\end{theorem}
+
+Write $h=1/2$ throughout. For integers $m\ge0$, write
+$(a)_m=\prod_{j=0}^{m-1}(a+j)$, including $(a)_0=1$.
+The duplication and recurrence formulas for the gamma function give
+\begin{equation}\label{eq:ratio}
+ \begin{aligned}
+ B(x)&=\frac{4^x\Gamma(x+h)^8}
+ {\pi^{7/2}\Gamma(x+1)^5\Gamma(3x+h)},\\
+ r(x)&=\frac{B(x+1)}{B(x)}
+      =\frac{4(x+h)^8}{(x+1)^5(3x+h)_3}.
+ \end{aligned}
+\end{equation}
+On $|t|\le1/12$, each summand is holomorphic and
+$r(n+t)\to4/27$ uniformly. The factor $P(n+t)/(6n+6t+1)$ is
+$O((n+1)^2)$ there. Thus the series converges normally near the origin.
+Cauchy's formula gives absolute convergence of the differentiated sums
+at zero and justifies termwise differentiation.
+
+Our comparison series is
+\begin{equation}\label{eq:U}
+ \begin{aligned}
+ A(x)&=4^{-x}\left(\frac{\Gamma(x+h)}{\sqrt{\pi}\,\Gamma(1+x)}\right)^5,
+ &p(x)&=20x^2+8x+1,\\
+ U(t)&=\sum_{n\ge0}(-1)^n p(n+t)A(n+t),
+ &C(x)&=\cos(\pi x)A(x).
+ \end{aligned}
+\end{equation}
+Thus $e^{\pi i t}U(t)$ is the translated sum of Sun's $g_{13}$.
+The series for $U$ is holomorphic near $0$ by the same argument,
+with limiting absolute ratio $1/4$.
+
+The central step of the proof is a transformation
+\begin{equation}\label{eq:overview}
+ S(t)=\frac6{\pi^2}+\frac34\cos(\pi t)U(t)+\mathcal E(t),
+ \qquad \mathcal E(t)=84\zeta(3)t^5+O(t^6).
+\end{equation}
+Sections~\ref{sec:wz}--\ref{sec:correction} prove this transformation.
+A factor of $t^4$ in the initial row of the Wilf--Zeilberger (WZ)
+pair reduces the calculation of $\mathcal E$ to two elementary sums.
+The far boundary requires an asymptotic evaluation.
+
+The expansion of $U$ needed in \eqref{eq:overview} also follows from
+Patel \cite[Theorem~3.3, (3.26)]{Patel} on multiplication by $e^{-\pi i t}$.
+For completeness, Sections~\ref{sec:bilateral} and~\ref{sec:legendre}
+give a derivation starting from a transformation of Guillera \cite{Guillera}.
+The finite part in this calculation is equivalent to an identity of
+Au \cite[Example XV]{Au}. We evaluate it using odd Legendre moments.
+
+\section{A WZ pair for the translated sum}\label{sec:wz}
+
+Take $0<t<1/12$ and $x=n+t$ with $n,k$ nonnegative integers. Set
+\begin{equation}\label{eq:W}
+ W(x,k)=\frac{(h-x)_{2k}}{(h+3x)_{2k}}
+ \left(\frac{(x+h)_k(x-h)_k}{(h)_k(1+h)_k}\right)^2.
+\end{equation}
+For fixed $x$, the first ratio contributes a power $k^{-4x}$ at infinity and the
+second factor contributes $k^{4x-4}$. Thus the decay of $W$ is
+independent of the shift $x$. Define
+\begin{equation}\label{eq:HD}
+ \begin{aligned}
+ H(x)&=\frac{2x^4(x-1)(2x+1)^2}{(2x-1)^4},\\
+ L(x,k)&=(2x+1)(92x^3-6x^2-14x+3)\\
+       &\qquad +4k(k+3x)(20x^2+8x-3),\\
+ D(x,k)&=\frac{x(2x+1)^2(4k^2-1)^2L(x,k)}
+ {16(x+1)(2x-1)^4(4k-2x-1)(4k+6x+1)} .
+ \end{aligned}
+\end{equation}
+Following the WZ method~\cite{WZ}, we take
+\begin{equation}\label{eq:FG}
+ \begin{aligned}
+ F(x,k)&=B(x)W(x,k)(2k+x)H(x),\\
+ G(x,k)&=B(x)W(x,k)D(x,k).
+ \end{aligned}
+\end{equation}
+
+The first component $F$ is a normalization of Au's $\operatorname{Seed7}$
+\cite[\S3.3, item~(11)]{Au}. With $(-1)^z=e^{\pi iz}$, set
+\[
+ \widetilde F(x,k)=\operatorname{Seed7}(x+1,\tfrac32-x,x,x,k-\tfrac12).
+\]
+Dividing by the term at $k=0$ gives
+$\widetilde F(x,k)/\widetilde F(x,0)=(2k+x)W(x,k)/x$.
+At $k=0$, the recurrence, duplication and reflection formulas for the
+gamma function give
+\[
+ \frac{\widetilde F(x,0)}{xB(x)H(x)}
+ =4\pi e^{\pi i(2x+1)}
+ \frac{\Gamma(x)\Gamma(1-x)}{\Gamma(x+h)\Gamma(h-x)}
+ =4\pi e^{\pi i(2x+1)}\cot(\pi x).
+\]
+Thus $\widetilde F(x,k)/F(x,k)$ is independent of $k$, nonzero and
+$1$-periodic in $x$ on the chosen lattice.
+
+For a function of $x$ put $\Delta f(x)=f(x+1)-f(x)$.
+
+\begin{lemma}\label{lem:pair}
+The functions in \eqref{eq:FG} satisfy
+\begin{equation}\label{eq:WZ}
+ F(x+1,k)-F(x,k)=G(x,k+1)-G(x,k).
+\end{equation}
+With
+\[
+ M(x)=\frac{x^4(6x-1)(3/2-x)}{(2x-1)^4},
+ \qquad N(x)=-\frac{2x^4}{(2x-1)^2},
+\]
+the two boundary values are
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ G(x,0)&=\Delta(BM)(x)-\frac{g(x)}{48},\\
+ \lim_{k\to\infty}G(x,k)&=\Delta(CN)(x)-\frac{C(x)p(x)}{64}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two ratios of $W$ are
+\begin{align*}
+ u&=\frac{W(x,k+1)}{W(x,k)}
+ =\frac{(2k+h-x)_2}{(2k+h+3x)_2}
+ \left(\frac{(k+x+h)(k+x-h)}{(k+h)(k+1+h)}\right)^2,\\
+ v&=\frac{W(x+1,k)}{W(x,k)}
+ =\frac{-x-h}{2k-x-h}\frac{(3x+h)_3}{(2k+3x+h)_3}
+ \left(\frac{(k+x+h)(k+x-h)}{(x+h)(x-h)}\right)^2.
+\end{align*}
+All denominators and $B(x)W(x,k)$ are nonzero on the chosen lattice.
+After division by $B(x)W(x,k)$, \eqref{eq:WZ} becomes
+\begin{equation}\label{eq:rational}
+ r(x)v(2k+x+1)H(x+1)-(2k+x)H(x)=uD(x,k+1)-D(x,k).
+\end{equation}
+For an explicit polynomial check, put $b=4k-2x$, $c=4k+6x$ and
+$Q=(4(k+x)^2-1)^2$. Multiplying the left side minus the right side by
+\[
+ \frac{16(x+1)(2x-1)^4(b-1)(c+1)(c+3)(c+5)}{x(2x+1)^2}
+\]
+gives the polynomial
+\begin{align*}
+ &-4(2x+1)(2x+3)^2(2x-1)^2(2k+x+1)Q\\
+ &-32x^3(x^2-1)(2k+x)(b-1)(c+1)(c+3)(c+5)\\
+ &-(b^2-1)Q L(x,k+1)+(c+3)(c+5)(4k^2-1)^2L(x,k),
+\end{align*}
+which vanishes on expanding \eqref{eq:HD}. To recover $D$ from the shifts,
+use the ansatz $(4k^2-1)^2(a_0+a_1k+a_2k^2)/((b-1)(c+1))$.
+Comparing coefficients of $k$ in \eqref{eq:rational} gives the three
+functions $a_i(x)$ in \eqref{eq:HD}.
+
+At $k=0$, the first formula in \eqref{eq:bounds} follows by substituting
+$r$ and $M$ in
+\[
+ D(x,0)=r(x)M(x+1)-M(x)-\frac{P(x)}{48(6x+1)} .
+\]
+For the other endpoint, the gamma quotient asymptotic and the reflection
+formula give
+\begin{align*}
+ \lim_{k\to\infty} k^4 B(x)W(x,k)
+ &=B(x)2^{-4x}\frac{\Gamma(h+3x)}{\Gamma(h-x)}
+ \left(\frac{\Gamma(h)\Gamma(1+h)}{\Gamma(x+h)\Gamma(x-h)}\right)^2\\
+ &=\frac{(2x-1)^2}{16}C(x).
+\end{align*}
+Multiplication by $\lim_{k\to\infty}D(x,k)/k^4$ therefore gives
+\[
+ \lim_{k\to\infty}\frac{G(x,k)}{C(x)}
+ =\frac{x(2x+1)^2(20x^2+8x-3)}{64(x+1)(2x-1)^2}.
+\]
+Using $C(x+1)/C(x)=-(x+h)^5/(4(x+1)^5)$, this is
+$\Delta(CN)(x)/C(x)-p(x)/64$, as required.
+\end{proof}
+
+\section{The limiting row}\label{sec:row}
+
+For fixed $x$ on our lattice, $F(x,k)=O_x((k+1)^{-3})$.
+To sum \eqref{eq:WZ} in the $x$ direction we must also evaluate the
+limit of the row sum
+\[
+ T(x)=\sum_{k\ge0}F(x,k).
+\]
+Although each fixed summand tends to zero as $x\to+\infty$,
+the terms with $k$ near $(\sqrt3-1)x/2$ make a nonzero contribution.
+
+\begin{lemma}\label{lem:row}
+For real $x\to+\infty$ we have
+\begin{equation}\label{eq:Tlimit}
+ \lim_{x\to+\infty}T(x)=\frac{1}{8\pi^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x\ge2$ the product definition of $W$ gives
+$(h-x)_{2k}=\Gamma(x+h)/\Gamma(x+h-2k)$, where the reciprocal gamma
+function vanishes at every nonpositive integer. By \eqref{eq:ratio},
+\begin{equation}\label{eq:Fgamma}
+ \begin{aligned}
+ K(x)&=\frac{4^xH(x)(x-h)^2}{4\pi^{3/2}}
+       \left(\frac{\Gamma(x+h)}{\Gamma(x+1)}\right)^5,\\
+ F(x,k)&=\frac{K(x)(x+2k)}{(x+k-h)^2(k+h)^2}
+ \frac{\Gamma(x+k+h)^4}
+ {\Gamma(k+h)^4\Gamma(x-2k+h)\Gamma(3x+2k+h)} .
+ \end{aligned}
+\end{equation}
+In particular $K(x)\sim 4^xx^{5/2}/(8\pi^{3/2})$.
+
+Put $a=k/x$. With $0\log 0=0$, the exponential rate is
+\begin{align*}
+ E(a)={}&\log4+4(1+a)\log(1+a)-4a\log a\\
+        &-(1-2a)\log|1-2a|-(3+2a)\log(3+2a).
+\end{align*}
+Indeed, for $y\ge0$ the ratio $\Gamma(y+h)/(y/e)^y$ lies between
+two positive constants, by continuity at $0$ and Stirling's formula
+at infinity. If $2k>x$ we use
+\[
+ \frac{1}{\Gamma(x-2k+h)}
+   =\frac{\cos(\pi x)}{\pi}\Gamma(2k-x+h).
+\]
+Applying these bounds to \eqref{eq:Fgamma} cancels the linear and
+$x\log x$ terms of the exponent and yields, for an absolute $C_1$,
+\begin{equation}\label{eq:global}
+ |F(x,k)|\le
+ \frac{C_1 x^{7/2}(1+2a)}{(x+k)^2(k+1)^2}e^{xE(a)}
+ \le \frac{2C_1x^{3/2}}{(k+1)^2}e^{xE(a)}.
+\end{equation}
+This bound holds on both sides of $2k=x$ and at equality.
+
+For $a>0$, $a\ne1/2$,
+\[
+ E'(a)=2\log\frac{|1-2a|(1+a)^2}{a^2(3+2a)}.
+\]
+The numerator of the ratio minus its denominator is $1-6a^2-4a^3$
+for $a<1/2$ and $-1$ for $a>1/2$. Hence $E$ has a unique maximum at
+$\alpha=(\sqrt3-1)/2$. Substitution of
+$2\alpha(1+\alpha)=1$, $1-2\alpha=2\alpha^2$ and
+$3+2\alpha=2(1+\alpha)^2$ gives
+\[
+ E(\alpha)=0,\qquad E''(\alpha)=-24 .
+\]
+By monotonicity, outside any fixed small neighborhood of $\alpha$
+we have $E(a)\le-c$ for some $c>0$, even as $a\to\infty$.
+By \eqref{eq:global} the sum of the absolute values there is
+$O(x^{3/2}e^{-cx})$.
+
+On a sufficiently small closed interval about $\alpha$ contained in
+$(0,1/2)$, Stirling's formula in \eqref{eq:Fgamma} gives uniformly
+\[
+ F(x,k)=\frac{e^{xE(a)}}{\sqrt{x}}\,
+ \frac{1+2a}{16\pi^{5/2}(1+a)^2a^2}
+ \bigl(1+O(x^{-1})\bigr).
+\]
+For $y=(k-\alpha x)/\sqrt{x}$ in a bounded set we have
+$xE(a)=-12y^2+O(|y|^3/\sqrt{x})$.
+Throughout the interval, $xE(a)\le-c_1y^2$ for some $c_1>0$.
+This Gaussian bound controls both tails of the Riemann sums uniformly
+in the translation of the mesh $1/\sqrt{x}$. Their limit is
+\[
+ \frac{\sqrt3}{4\pi^{5/2}}\int_{\R}e^{-12y^2}\dd y
+ =\frac{1}{8\pi^2}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:reduce}
+For $0<t<1/12$,
+\begin{equation}\label{eq:reduction}
+ \begin{aligned}
+ S(t)&=\frac6{\pi^2}+\frac34\cos(\pi t)U(t)+\mathcal E(t),\\
+ \mathcal E(t)&=48\bigl(C(t)N(t)-B(t)M(t)-T(t)\bigr).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First sum \eqref{eq:WZ} in $k$ and use \eqref{eq:bounds}. This gives
+\[
+ \Delta T(x)=\Delta(CN-BM)(x)-\frac{C(x)p(x)}{64}+\frac{g(x)}{48}.
+\]
+Next sum over $x=t,t+1,\ldots,t+m-1$ and let $m\to\infty$.
+Both $BM$ and $CN$ decay geometrically. Since
+$\sum_{n\ge0}C(n+t)p(n+t)=\cos(\pi t)U(t)$, Lemma~\ref{lem:row}
+gives \eqref{eq:reduction}. This order of summation requires no
+interchange of two infinite sums.
+\end{proof}
+
+\section{The correction from the initial row}\label{sec:correction}
+
+\begin{lemma}\label{lem:correction}
+At the origin,
+\[
+ \mathcal E(t)=84\zeta(3)t^5+O(t^6).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $T(t)=B(t)H(t)J(t)$, where
+\[
+ J(t)=\sum_{k\ge0}(2k+t)W(t,k).
+\]
+The gamma quotient asymptotic in \eqref{eq:W} gives
+$W(t,k)=O((k+1)^{-4})$ uniformly in a complex neighborhood of $0$.
+Consequently $J$ is holomorphic there. Since $H(t)=O(t^4)$ we need
+only $J(0)$ and $J'(0)$.
+
+Put $w_k=W(0,k)=(4k^2-1)^{-2}$ and
+$\ell_k=\partial_t W(0,k)/w_k$. We have
+\begin{align*}
+ 2kw_k&=\tfrac14\bigl((2k-1)^{-2}-(2k+1)^{-2}\bigr),\\
+ \ell_{k+1}-\ell_k
+ &=-\frac8{4k+1}-\frac8{4k+3}+\frac4{2k+1}+\frac4{2k-1},
+\end{align*}
+where the second equality follows by logarithmic differentiation of $u$
+in Lemma~\ref{lem:pair}. The first gives $J(0)=1/4$.
+Since $\ell_0=0$ and $\ell_k=O(\log(k+2))$, summation by parts gives
+\[
+ J'(0)=\sum_{k\ge0}\left(w_k+
+       \frac{\ell_{k+1}-\ell_k}{4(2k+1)^2}\right).
+\]
+Setting $m=2k+1$, we can write the summand as
+\[
+ \frac14\left(\frac1{(m-2)^2}-\frac1{m^2}\right)
+ +\frac1{m^3}
+ +8\left(\frac1m-\frac1{2m-1}-\frac1{2m+1}\right).
+\]
+The first term sums to $1/4$ by telescoping. The last parenthesis summed over
+$k=0,\ldots,q-1$ is $-\sum_{j=q}^{2q-1}(2j+1)^{-1}$, which tends to
+$-\tfrac12\log 2$. It follows that
+\begin{equation}\label{eq:Jprime}
+ J'(0)=\tfrac14-4\log 2+\tfrac78\zeta(3).
+\end{equation}
+
+Let $\lambda=\log 2$. From \eqref{eq:g}, \eqref{eq:U} and \eqref{eq:HD}
+we have $B'(0)=-8\lambda$, $C'(0)=A'(0)=-12\lambda$ and
+$H(t)=-2t^4(1+11t+O(t^2))$. Hence
+\begin{align*}
+ C(t)N(t)&=-2t^4+(-8+24\lambda)t^5+O(t^6),\\
+ B(t)M(t)&=-\tfrac32t^4+(-2+12\lambda)t^5+O(t^6),\\
+ T(t)&=-\tfrac12t^4+
+ \left(-6+12\lambda-\tfrac74\zeta(3)\right)t^5+O(t^6).
+\end{align*}
+The fourth powers and the logarithmic terms cancel in
+\eqref{eq:reduction}, leaving $48\cdot\tfrac74\zeta(3)t^5+O(t^6)$.
+\end{proof}
+
+\section{Bilateral completion of the alternating series}\label{sec:bilateral}
+
+We now derive the expansion
+\begin{equation}\label{eq:Uexp}
+ U(t)=\frac8{\pi^2}\cos(\pi t)+8\pi^2t^4-448\zeta(3)t^5+O(t^6).
+\end{equation}
+We use Guillera's transformation \cite[\S3.1, (13)]{Guillera}
+and the bilateral completion used in \cite[(3.9)--(3.11)]{Patel}.
+We include proofs of both steps.
+
+\begin{lemma}\label{lem:bilateral}
+For real $t>0$,
+\begin{equation}\label{eq:tail}
+ \begin{aligned}
+ U(t)&=\frac8{\pi^2}\cos(\pi t)+16t^5A(t)\mathcal M(t),\\
+ \mathcal M(t)&=\sum_{m=1}^{\infty}(2m-t-h)
+ \left(\frac{(1-t)_{m-1}}{(h)_m}\right)^4 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\sigma=\Re t>0$ and $k\in\Z$ put
+\[
+ b(t,k)=
+ \begin{cases}
+ ((h)_k/(1+t)_k)^4,&k\ge0,\\
+ ((-t)_m/(h)_m)^4,& k=-m<0.
+ \end{cases}
+\]
+Define
+\begin{align*}
+ q(t)&=\frac{A(t+1)}{A(t)}=\frac{(t+h)^5}{4(1+t)^5},\\
+ V(t,k)&=8t(4k+2t+1)b(t,k),\\
+ Z(t,k)&=\bigl(8k^2+(24t+4)k+p(t)\bigr)b(t,k).
+\end{align*}
+We have a second difference identity
+\begin{equation}\label{eq:wz2}
+ V(t,k)+q(t)V(t+1,k)=Z(t,k)-Z(t,k+1).
+\end{equation}
+Indeed the ratios $b(t,k+1)/b(t,k)$ and $b(t+1,k)/b(t,k)$ are
+$((k+h)/(k+1+t))^4$ and $((1+t)/(k+1+t))^4$, respectively.
+With $u=k+h$, $v=t+h$, the resulting polynomial identity is
+\[
+ (2u^2-2uv+v^2)(u+v)^4
+ =(2u^2+6uv+5v^2)u^4+(2u+v)v^5 .
+\]
+Continuity gives \eqref{eq:wz2} at all exceptional values of the ratios.
+
+As $k\to\pm\infty$ we have $b(t,k)=O(|k|^{-2-4\sigma})$
+locally uniformly in the right half-plane, by the gamma quotient
+asymptotic. In particular $Z(t,k)\to0$ at each end and both tails
+of the series of $V$ converge normally. Let $Y(t)=\sum_{k\ge0}V(t,k)$.
+Summation of \eqref{eq:wz2} for $k\ge0$ gives
+\[
+ Y(t)+q(t)Y(t+1)=p(t).
+\]
+For real $t>0$, $b(t+n,k)\le b(t,k)$ when $n,k\ge0$,
+so $Y(t+n)=O_t((n+1)^2)$. As $0<q(t+n)<1/4$,
+iteration of the recurrence gives
+\begin{equation}\label{eq:Guillera}
+ A(t)Y(t)=\sum_{n\ge0}(-1)^n A(t+n)p(t+n)=U(t).
+\end{equation}
+
+Consider now the bilateral sum
+\[
+ D_*(t)=A(t)\sum_{k\in\Z}V(t,k).
+\]
+Its evaluation is a special case of Dougall's bilateral
+\( {}_5H_5 \) summation (see \cite[p.~1618]{Chu}, with $a=t+h$ and
+$b=c=d=e=h$). We give a short argument from \eqref{eq:wz2}.
+Summing over all $k$ yields $D_*(t+1)=-D_*(t)$, which extends
+$D_*$ holomorphically to the whole plane.
+
+To bound $D_*$, take $1\le\sigma\le2$ and put $s=\Im t$. For $k\ge0$,
+$|b(t,k)|\le ((h)_k/(2)_k)^4$. For $m\ge3$ the gamma integral gives
+\[
+ |b(t,-m)|\le
+ \left(\frac{\Gamma(h)\Gamma(m-\sigma)}{\Gamma(m+h)}
+ \left|\frac{1}{\Gamma(-t)}\right|\right)^4.
+\]
+The reciprocal gamma function is entire. At $t=1,2$, both
+$1/\Gamma(-t)$ and $(-t)_m$ vanish for $m\ge3$.
+The quotient $\Gamma(m-\sigma)/\Gamma(m+h)$ is $O(m^{-3/2})$
+uniformly. Stirling's formula gives
+$|1/\Gamma(-t)|^4=O((1+|s|)^{10}e^{2\pi|s|})$.
+Since $V(t,-1)$ and $V(t,-2)$ are polynomials in $t$ and $A(t)$ is
+bounded on the strip, we obtain
+\[
+ |D_*(t)|\le C_2(1+|s|)^{12}e^{2\pi|s|}.
+\]
+Antiperiodicity extends this estimate to any strip of width two.
+In the Fourier coefficient integral for frequency $j$ of the
+$2$-periodic function $D_*$, shift the path by
+$-i\operatorname{sgn}(j)Y$ and let $Y\to+\infty$.
+The two vertical sides cancel. For $|j|>2$ the shifted integral is
+$O((1+Y)^{12}e^{-\pi(|j|-2)Y})$, so the coefficient vanishes. Even frequencies vanish by antiperiodicity.
+At $t=h$ we have $V(h,k)=8/(2k+1)^3$, so pairing $k$ with $-1-k$
+gives $D_*(h)=0$. Thus $D_*$ is a constant multiple of $\cos(\pi t)$.
+
+To find the constant, let $t\downarrow0$. Uniformly for $k\ge1$,
+\[
+ V(t,k)=\frac{32t\Gamma(1+t)^4}{\pi^2}k^{-1-4t}
+         +O(tk^{-2-4t}).
+\]
+The $k=0$ term is $O(t)$, and $(-t)_m=-t(1-t)_{m-1}$ gives
+$V(t,-m)=O(t^5m^{-1-4t})$. Since $\zeta(1+4t)\sim1/(4t)$
+and $A(0)=1$, we conclude that $D_*(0)=8/\pi^2$.
+Finally $A(t)\sum_{m\ge1}V(t,-m)=-16t^5 A(t)\mathcal M(t)$.
+Subtracting this negative-index part from $D_*(t)$ and applying
+\eqref{eq:Guillera} proves \eqref{eq:tail}.
+\end{proof}
+
+\section{A finite part from odd Legendre moments}\label{sec:legendre}
+
+The pole of $\mathcal M$ supplies the fourth-order term of $U$.
+To obtain the fifth-order term we need the constant left after subtracting
+that pole. For $|t|\le1/8$, Stirling's formula gives
+\[
+ (2m-t-h)\left(\frac{(1-t)_{m-1}}{(h)_m}\right)^4
+ -\frac{2\pi^2 m^{-1-4t}}{\Gamma(1-t)^4}
+ =O(m^{-2-4\Re t})=O(m^{-3/2})
+\]
+uniformly. Let $R(t)$ be the sum of these differences. It is holomorphic
+near $0$, and for $t\downarrow0$,
+\begin{equation}\label{eq:finite}
+ \mathcal M(t)=\frac{2\pi^2}{\Gamma(1-t)^4}\zeta(1+4t)+R(t)
+ =\frac{\pi^2}{2t}+R(0)+O(t).
+\end{equation}
+Indeed, the constant terms involving Euler's constant cancel since
+$\zeta(1+4t)=1/(4t)+\gamma+O(t)$ and
+$\Gamma(1-t)^{-4}=1-4\gamma t+O(t^2)$.
+
+\begin{lemma}\label{lem:finite}
+We have
+\begin{equation}\label{eq:constant}
+ \frac{R(0)}{\pi^2}=\sum_{m\ge1}
+ \left[\left(2m-\tfrac12\right)\frac{\Gamma(m)^4}{\Gamma(m+h)^4}
+ -\frac2m\right]
+ =6\log 2-\frac{28}{\pi^2}\zeta(3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first equality follows from the definition of $R$.
+For the second, let $P_j$ be the Legendre polynomial normalized by
+$P_j(1)=1$ and set
+\[
+ I_j=\int_0^\pi \theta P_j(\cos\theta)\dd\theta .
+\]
+We have $I_0=\pi^2/2$ and $I_1=-2$. For $j\ge1$, with all
+polynomials evaluated at $\cos\theta$, we use
+\begin{align*}
+ (2j+1)\sin\theta\,\frac{\dd}{\dd\theta}P_j(\cos\theta)
+   &=j(j+1)(P_{j+1}-P_{j-1}),\\
+ (2j+1)\cos\theta\,P_j&=(j+1)P_{j+1}+jP_{j-1}.
+\end{align*}
+Multiply the first equation by $\theta$ and integrate by parts.
+The integral of $\sin\theta\,P_j(\cos\theta)$ vanishes by orthogonality.
+The second equation then gives $(j+1)^2I_{j+1}=j^2I_{j-1}$, whence
+\begin{equation}\label{eq:moments}
+ I_j=(-1)^j\frac{\pi}{2}
+ \frac{\Gamma((j+1)/2)^2}{\Gamma((j+2)/2)^2}.
+\end{equation}
+In particular $I_{2m-1}^2$ contains exactly the quotient in
+\eqref{eq:constant}.
+
+The squares of these moments require a subtraction at the endpoints.
+For $y=\cos\theta$ with $0<\theta<\pi$, put
+\[
+ X(y)=\frac{\theta-\pi/2}{\sin\theta},\qquad
+ Y_0(y)=\frac\pi2\bigl(w(y)-w(-y)\bigr),\qquad
+ w(y)=\frac1{\sqrt{2(1+y)}} .
+\]
+Both $X$ and $Y_0$ are odd. The difference $X-Y_0$ extends continuously
+to $[-1,1]$, with limit $1-\pi/4$ at $1$, while $X+Y_0$ is integrable.
+For odd $j$ we have
+\[
+ \int_{-1}^1 X(y)P_j(y)\dd y=I_j,\qquad
+ \int_{-1}^1 Y_0(y)P_j(y)\dd y=\frac{\pi(-1)^j}{j+h}.
+\]
+For the second identity apply orthogonality to the generating function
+$(1+2ry+r^2)^{-1/2}=\sum_{j\ge0}(-r)^jP_j(y)$ and let $r\uparrow1$.
+For $1/2\le r<1$ its left side is bounded by $\sqrt2\,w(y)$.
+
+Put $z=(j+1)/2$. Stirling's formula gives
+\[
+ \left(\frac{\Gamma(z)}{\Gamma(z+1/2)}\right)^2
+ =\frac1z\left(1+\frac{1}{4z}+O(z^{-2})\right).
+\]
+Substituting in \eqref{eq:moments}, we obtain
+\[
+ \frac{(-1)^j I_j}{\pi}
+ =\frac{1}{j+1}+\frac{1}{2(j+1)^2}+O(j^{-3})
+ =\frac{1}{j+h}+O(j^{-3}).
+\]
+Thus the Legendre coefficients of $X-Y_0$, including the factor $j+h$,
+are $O(j^{-2})$. Since $|P_j(y)|\le1$ on $[-1,1]$, the series converges
+absolutely and uniformly. Orthogonality and the density of polynomials
+identify its sum with $X-Y_0$. We may therefore multiply by $X+Y_0$
+and integrate term by term, without separating the two divergent
+square integrals. Using $j=2m-1$ gives
+\begin{equation}\label{eq:reg}
+ \frac{\pi^2}{4}\sum_{m\ge1}\left[
+ (2m-h)\frac{\Gamma(m)^4}{\Gamma(m+h)^4}-\frac2{m-1/4}\right]
+ =\int_{-1}^{1}(X^2-Y_0^2)\dd y .
+\end{equation}
+
+Since $Y_0(\cos\theta)^2=(\pi^2/4)(\csc^2\theta-\csc\theta)$,
+the right side of \eqref{eq:reg} equals
+\[
+ \frac{\pi^3}{4}-\int_0^\pi\frac{\theta(\pi-\theta)}{\sin\theta}\dd\theta .
+\]
+The last integral is $7\zeta(3)$. To see this, integrate by parts with
+the primitive $\log\tan(\theta/2)$ of $\csc\theta$. The boundary terms
+vanish. For $0<r<1$ use
+\[
+ \log\left|\frac{1-re^{i\theta}}{1+re^{i\theta}}\right|
+ =-2\sum_{\substack{j\ge1\\j\ {\rm odd}}}
+ \frac{r^j\cos(j\theta)}{j}.
+\]
+The left side tends to $\log\tan(\theta/2)$ as $r\uparrow1$ and is bounded in absolute value by
+$C_3+|\log\theta|+|\log(\pi-\theta)|$. For odd $j$,
+$\int_0^\pi(\pi-2\theta)\cos(j\theta)\dd\theta=4/j^2$.
+Dominated convergence thus gives $8\sum_{j\ge1,\ j\ {\rm odd}}j^{-3}
+=7\zeta(3)$.
+
+Finally, with $\psi=\Gamma'/\Gamma$, the reflection and duplication
+formulas give
+\[
+ 2\sum_{m\ge1}\left(\frac1{m-1/4}-\frac1m\right)
+ =2\bigl(\psi(1)-\psi(3/4)\bigr)=6\log 2-\pi .
+\]
+Adding this to \eqref{eq:reg} after multiplication by $4/\pi^2$
+proves \eqref{eq:constant}.
+\end{proof}
+
+\newpage
+\section{Proof of the theorem}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $A(t)=1-12(\log 2)t+O(t^2)$, Lemma~\ref{lem:finite} and
+\eqref{eq:finite} give
+\[
+ A(t)\mathcal M(t)=\frac{\pi^2}{2t}-28\zeta(3)+O(t).
+\]
+Substitution into \eqref{eq:tail} proves \eqref{eq:Uexp}. In particular,
+\begin{align*}
+ \frac34\cos(\pi t)U(t)
+ &=\frac6{\pi^2}\cos^2(\pi t)+6\pi^2t^4-336\zeta(3)t^5+O(t^6)\\
+ &=\frac6{\pi^2}-6t^2+8\pi^2t^4-336\zeta(3)t^5+O(t^6).
+\end{align*}
+By Proposition~\ref{prop:reduce} and Lemma~\ref{lem:correction} we add
+$6/\pi^2$ and $84\zeta(3)t^5+O(t^6)$ to this expression. This proves
+\eqref{eq:main} for real $t\downarrow0$. Holomorphy at $0$ implies
+that the coefficients just computed are the Taylor coefficients of $S$.
+Multiplying them by $j!$ gives \eqref{eq:sums}. In particular,
+\[
+ \sum_{n=0}^{\infty}g^{(5)}(n)
+ =5!(-336+84)\zeta(3)=-30240\zeta(3).\qedhere
+\]
+\end{proof}
+
+\section*{Use of AI and computational tools}
+OpenAI Codex developed the mathematical argument, including the WZ pair
+in Section~\ref{sec:wz}, drafted the manuscript, and wrote and ran the
+verification scripts. The checks use SymPy for symbolic identities and
+mpmath and Arb (via Python-FLINT) for numerical calculations. The
+argument does not rely on the numerical results. This proof candidate
+awaits independent human review and has not been formally verified.
+
+\begin{thebibliography}{9}
+
+\bibitem{Au}
+K.~C. Au,
+\emph{Wilf-Zeilberger seeds and non-trivial hypergeometric identities},
+J. Symbolic Comput. \textbf{130} (2025), article 102421.
+\href{https://arxiv.org/abs/2312.14051v4}{arXiv:2312.14051v4}.
+
+\bibitem{Chu}
+W.~Chu,
+\emph{Nonterminating well-poised hypergeometric series},
+Hacet. J. Math. Stat. \textbf{49} (2020), no.~5, 1611--1624.
+\href{https://doi.org/10.15672/hujms.548103}{doi:10.15672/hujms.548103}.
+
+\bibitem{Guillera}
+J.~Guillera,
+\emph{Hypergeometric identities for 10 extended Ramanujan-type series},
+Ramanujan J. \textbf{15} (2008), no.~2, 219--234.
+\href{https://arxiv.org/abs/1104.0396v1}{arXiv:1104.0396v1}.
+
+\bibitem{Patel}
+S.~N. Patel,
+\emph{Fifth-order derivative-sum identities for two balanced gamma quotients:
+bilateral summation and level-2 WZ reduction},
+Zenodo preprint (2026).
+\href{https://doi.org/10.5281/zenodo.21460870}{doi:10.5281/zenodo.21460870}.
+
+\bibitem{Sun}
+Z.-W. Sun,
+\emph{Various conjectural series identities},
+preprint (2026).
+\href{https://arxiv.org/abs/2603.29973v3}{arXiv:2603.29973v3}.
+
+\bibitem{Uz}
+\c{C}.~Uzuno\u{g}lu,
+\emph{Shifted sums and some conjectural series of Z.-W. Sun:
+three proofs and several partial evaluations},
+\href{https://hexagonmath.org/pdf/2612.00076v1}{Hexagon preprint 2612.00076v1}
+(2026).
+
+\bibitem{WZ}
+H.~S. Wilf and D.~Zeilberger,
+\emph{Rational functions certify combinatorial identities},
+J. Amer. Math. Soc. \textbf{3} (1990), 147--158.
+\href{https://doi.org/10.1090/S0894-0347-1990-1007910-7}{doi:10.1090/S0894-0347-1990-1007910-7}.
+
+\end{thebibliography}
+\end{document}
