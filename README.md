@@ -2,7 +2,7 @@
 
 **Derivative sums for a Ramanujan-type series and Sun’s Conjecture 5.24**
 
-[Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Verification scripts](verification/)
+[Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Standalone ZIP](paper/Sun524-source.zip) · [Verification scripts](verification/)
 
 **AI-generated proof candidate.** OpenAI Codex developed the mathematical argument, drafted the manuscript, and wrote and ran the verification scripts. Independent human review is pending. The argument has not been formally verified in Lean or another proof assistant. This repository makes no claim of priority.
 
@@ -38,6 +38,8 @@ $$
 - **Section 7** combines the two fifth-order contributions. The factor $5!$ converts $(-336+84)\zeta(3)$ into the proposed fifth derivative sum.
 
 ## Reproduce the checks
+
+The [v1.0.0 release](https://github.com/nogongpal-pixel/Sun-Conjecture-5.2-paper/releases/tag/v1.0.0) links to the PDF, a standalone ZIP containing only `main.tex`, and their [checksums](paper/SHA256SUMS.txt). The full repository archive includes the scripts below.
 
 Run from the repository root. The checks were tested on Linux with Python 3.12, GNU Make and the versions pinned in [requirements.txt](requirements.txt).
 
