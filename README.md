@@ -26,7 +26,11 @@ $$
 \left(0,-250,0,15000\pi^2,-6510000\zeta(3)\right).
 $$
 
-OpenAI Codex developed the proof and wrote the manuscript and verification scripts. The last page describes the use of AI. Independent human review is pending. This is a public manuscript, with no claim of priority or journal acceptance.
+**[Lean 4 proof of Conjecture 5.18](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518/lean/Sun518)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Audit518.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Sun518.lean)
+
+The later Lean proof establishes all five identities, absolute convergence, the complex expansion through degree five and the harmonic-number corollary. It uses a different argument for Sections 5–7. The PDF preserves the original manuscript, including its statement about verification at the time of writing.
+
+OpenAI Codex developed the proof, wrote the manuscript and verification scripts, and produced the Lean formalization. The last page describes the use of AI. Independent human review is pending. This is a public manuscript, with no claim of priority or journal acceptance.
 
 ## Details for Conjecture 5.24
 
