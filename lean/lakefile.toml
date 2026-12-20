@@ -1,6 +1,6 @@
 name = "sun524"
 version = "0.1.0"
-defaultTargets = ["Sun524","Sun518"]
+defaultTargets = ["Sun524","Sun518","Manuscript"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
@@ -9,3 +9,6 @@ rev = "v4.24.0"
 name = "Sun524"
 [[lean_lib]]
 name = "Sun518"
+
+[[lean_lib]]
+name = "Manuscript"

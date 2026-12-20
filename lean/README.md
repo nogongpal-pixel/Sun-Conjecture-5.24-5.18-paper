@@ -2,10 +2,17 @@
 
 | Conjecture | Guide and verification commands | Statements | Proof |
 | --- | --- | --- | --- |
-| 5.18 | [Shifted Almkvist–Guillera series](Sun518/README.md) | [Audit518.lean](Audit518.lean) | [Sun518.lean](Sun518.lean) |
+| 5.18 · manuscript proof | [Sections 2–7](Manuscript/README.md) | [AuditManuscript.lean](AuditManuscript.lean) | [Manuscript.lean](Manuscript.lean) |
+| 5.18 · alternative proof | [Shifted Almkvist–Guillera series](Sun518/README.md) | [Audit518.lean](Audit518.lean) | [Sun518.lean](Sun518.lean) |
 | 5.24 | [Ramanujan-type series](#conjecture-524) | [Audit.lean](Audit.lean) | [Sun524.lean](Sun524.lean) |
 
-Both proofs use Lean 4.24.0. Run `lake build` in this directory to build both. For 5.18 alone, run `lake build Sun518`, `lake env lean Audit518.lean` and `lake env lean --run Replay518.lean` in order.
+All targets use Lean 4.24.0. Run `lake build` here to build all three. For the manuscript proof of 5.18, run these commands after installing the dependencies as described in the [guide](Manuscript/README.md).
+
+```sh
+lake build Manuscript
+lake env lean AuditManuscript.lean
+lake env lean --run ReplayManuscript.lean
+```
 
 ## Conjecture 5.24
 

@@ -26,9 +26,11 @@ $$
 \left(0,-250,0,15000\pi^2,-6510000\zeta(3)\right).
 $$
 
-**[Lean 4 proof of Conjecture 5.18](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518/lean/Sun518)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Audit518.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Sun518.lean)
+**[Lean 4 formalization of the manuscript](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518-manuscript/lean/Manuscript)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/AuditManuscript.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/Manuscript.lean) · [Check proof dependencies and replay](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/ReplayManuscript.lean)
 
-The later Lean proof establishes all five identities, absolute convergence, the complex expansion through degree five and the harmonic-number corollary. It uses a different argument for Sections 5–7. The PDF preserves the original manuscript, including its statement about verification at the time of writing.
+The `lean/sun518-manuscript` branch follows Sections 2–7 through the triangular sum, analytic continuation across the two branches, the endpoint correction and the Mellin transform. It proves all five identities, absolute convergence, the complex expansion through degree five and the harmonic-number corollary. The [section guide](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/Manuscript/README.md) explains the formal choices and gives commands to reproduce the checks.
+
+The [earlier Lean proof](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518/lean/Sun518) uses a different argument for Sections 5–7. The PDF preserves the original manuscript and its verification note from the time of writing.
 
 OpenAI Codex developed the proof, wrote the manuscript and verification scripts, and produced the Lean formalization. The last page describes the use of AI. Independent human review is pending. This is a public manuscript, with no claim of priority or journal acceptance.
 
