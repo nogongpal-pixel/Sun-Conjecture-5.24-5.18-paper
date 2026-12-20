@@ -4,7 +4,9 @@
 
 [Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Standalone ZIP](paper/Sun524-source.zip) · [Verification scripts](verification/)
 
-**AI-generated proof candidate.** OpenAI Codex developed the mathematical argument, drafted the manuscript, and wrote and ran the verification scripts. Independent human review is pending. The argument has not been formally verified in Lean or another proof assistant. This repository makes no claim of priority.
+**Lean 4 verification on this branch.** [The main theorems](lean/Sun524.lean) prove all five identities, absolute convergence and the complex Taylor expansion. [Audit.lean](lean/Audit.lean) states the five sums directly in Mathlib notation. See [the verification guide](lean/README.md) for build instructions, axiom checks and a map from the manuscript to the proof.
+
+OpenAI Codex developed the mathematical argument, drafted the manuscript, wrote the original verification scripts and produced the Lean formalization. The PDF and LaTeX source retain their original release text, which predates the Lean proof. Independent human review is pending. This repository makes no claim of priority.
 
 ## The five identities
 
