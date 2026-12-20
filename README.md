@@ -1,14 +1,40 @@
-# Sun’s Conjecture 5.24
+# Sun’s Conjectures 5.24 and 5.18
+
+## Conjecture 5.24
 
 **Derivative sums for a Ramanujan-type series and Sun’s Conjecture 5.24**
 
 [Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Standalone ZIP](paper/Sun524-source.zip) · [Verification scripts](verification/)
 
-**Lean 4 verification on this branch.** [The main theorems](lean/Sun524.lean) prove all five identities, absolute convergence and the complex Taylor expansion. [Audit.lean](lean/Audit.lean) states the five sums directly in Mathlib notation. See [the verification guide](lean/README.md) for build instructions, axiom checks and a map from the manuscript to the proof.
+**AI-generated proof candidate.** OpenAI Codex developed the mathematical argument, drafted the manuscript, and wrote and ran the verification scripts. Independent human review is pending. A subsequent [Lean 4 proof of all five identities](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun524/lean) is available on the `lean/sun524` branch. This repository makes no claim of priority.
 
-OpenAI Codex developed the mathematical argument, drafted the manuscript, wrote the original verification scripts and produced the Lean formalization. The PDF and LaTeX source retain their original release text, which predates the Lean proof. Independent human review is pending. This repository makes no claim of priority.
+## Conjecture 5.18
 
-## The five identities
+**Sun's Conjecture 5.18 and the shifted Almkvist–Guillera series**
+
+[Read the paper (PDF, 10 pages)](paper518/Sun518.pdf) · [LaTeX source](paper518/main.tex) · [Standalone ZIP](paper518/sun518-source.zip) · [Checksums](paper518/SHA256SUMS.txt)
+
+For [Sun’s equations (5.25)–(5.26)](https://arxiv.org/pdf/2603.29973v3#page=21), the manuscript studies the function
+
+$$
+g(x)=\frac{(532x^2+126x+9)\Gamma(6x+1)}{10^{6x}\Gamma(x+1)^6}.
+$$
+
+It gives the sums of the first five derivatives at the nonnegative integers as
+
+$$
+\left(0,-250,0,15000\pi^2,-6510000\zeta(3)\right).
+$$
+
+**[Lean 4 proof of Conjecture 5.18](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518/lean/Sun518)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Audit518.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518/lean/Sun518.lean)
+
+The later Lean proof establishes all five identities, absolute convergence, the complex expansion through degree five and the harmonic-number corollary. It uses a different argument for Sections 5–7. The PDF preserves the original manuscript, including its statement about verification at the time of writing.
+
+OpenAI Codex developed the proof, wrote the manuscript and verification scripts, and produced the Lean formalization. The last page describes the use of AI. Independent human review is pending. This is a public manuscript, with no claim of priority or journal acceptance.
+
+## Details for Conjecture 5.24
+
+### The five identities
 
 The problem is [Zhi-Wei Sun, *Various conjectural series identities*, Conjecture 5.24, equations (5.37)–(5.38)](https://arxiv.org/pdf/2603.29973v3#page=23). For the function
 
@@ -31,7 +57,7 @@ $$
 =\left(0,-12,0,192\pi^2,-30240\zeta(3)\right).
 $$
 
-## Guide for reviewers
+### Guide for reviewers
 
 [Au, Example VIII](https://arxiv.org/abs/2312.14051v4) proved the constant term. [Uzunoğlu, §6.3 and Table 1](https://hexagonmath.org/pdf/2612.00076v1) outlined the first two derivative sums. The paper addresses all five together.
 
@@ -39,7 +65,7 @@ $$
 - **Sections 5–6** derive the needed expansion of the alternating series using a bilateral sum and odd Legendre moments. The expansion also follows from [Patel, Theorem 3.3](https://doi.org/10.5281/zenodo.21460870).
 - **Section 7** combines the two fifth-order contributions. The factor $5!$ converts $(-336+84)\zeta(3)$ into the proposed fifth derivative sum.
 
-## Reproduce the checks
+### Reproduce the checks
 
 The [v1.0.0 release](https://github.com/nogongpal-pixel/Sun-Conjecture-5.2-paper/releases/tag/v1.0.0) links to the PDF, a standalone ZIP containing only `main.tex`, and their [checksums](paper/SHA256SUMS.txt). The full repository archive includes the scripts below.
 

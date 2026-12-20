@@ -1,4 +1,13 @@
-# A Lean proof of Sun's Conjecture 5.24
+# Lean proofs of Sun’s Conjectures 5.18 and 5.24
+
+| Conjecture | Guide and verification commands | Statements | Proof |
+| --- | --- | --- | --- |
+| 5.18 | [Shifted Almkvist–Guillera series](Sun518/README.md) | [Audit518.lean](Audit518.lean) | [Sun518.lean](Sun518.lean) |
+| 5.24 | [Ramanujan-type series](#conjecture-524) | [Audit.lean](Audit.lean) | [Sun524.lean](Sun524.lean) |
+
+Both proofs use Lean 4.24.0. Run `lake build` in this directory to build both. For 5.18 alone, run `lake build Sun518`, `lake env lean Audit518.lean` and `lake env lean --run Replay518.lean` in order.
+
+## Conjecture 5.24
 
 [Read the five statements](Audit.lean) · [Main theorems](Sun524.lean) · [Definitions](Sun524/Defs.lean) · [Manuscript](../paper/main.tex)
 
@@ -14,7 +23,7 @@ The target is [Sun, Conjecture 5.24, equations (5.37)–(5.38)](https://arxiv.or
 
 `Sun524.sun_conjecture_5_24` has no hypotheses. `Sun524.zeta3_eq` identifies the shifted cubic series with Mathlib's `riemannZeta 3`. The type of `checked_statement` in [Audit.lean](Audit.lean) spells out the actual gamma quotient and uses Mathlib's zeta function directly.
 
-## Reproduce the verification
+### Reproduce the verification
 
 Install [elan](https://github.com/leanprover/elan), then run the following from the repository root. The toolchain file pins Lean 4.24.0. The manifest pins Mathlib and its dependencies.
 
@@ -34,7 +43,7 @@ If the default Mathlib cache is inaccessible, its alternate mirror can be select
 
 The verification run on Linux rebuilt all 77 proof modules from source using cached Mathlib dependencies. Both builds returned the same axiom lists. Kernel replay checked 1,071 distinct declarations. The two skipped compiler helpers were generated for the recursions defining the complex product `Wc` and the Legendre polynomials `leg`.
 
-## Following the proof
+### Following the proof
 
 The central argument in [Conclusion.lean](Sun524/Conclusion.lean) separates the limiting row, the bilateral evaluation and a regularized moment identity. [Sun524.lean](Sun524.lean) supplies all three proofs. The intermediate implications are useful places to inspect the dependence on each analytic calculation.
 
@@ -48,7 +57,7 @@ The central argument in [Conclusion.lean](Sun524/Conclusion.lean) separates the 
 | Section 6 | [Moments](Sun524/Moments.lean), [Density](Sun524/Density.lean), [Sine](Sun524/Sine.lean), [RegSum](Sun524/RegSum.lean) | Regularized Legendre moments and the finite part after subtracting the pole |
 | Section 7 | [Combine](Sun524/Combine.lean), [Taylor](Sun524/Taylor.lean), [ComplexExpansion](Sun524/ComplexExpansion.lean) | The five derivative values and the full complex remainder bound |
 
-## Scope and proof choices
+### Scope and proof choices
 
 The formalization proves the main theorem and the five sums. It follows the mathematical structure of the paper with some changes to the intermediate arguments.
 
