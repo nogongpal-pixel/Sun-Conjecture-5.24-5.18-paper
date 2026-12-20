@@ -1,0 +1,763 @@
+% Model ID: GPT-6 (exact ID unavailable)
+% Standalone source for pdfLaTeX. References are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hmargin=1.35in,vmargin=1.20in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sun's Conjecture 5.18 and the shifted Almkvist-Guillera series}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\op}{\mathcal L}
+\newcommand{\pair}{\mathcal B}
+\raggedbottom
+
+\begin{document}
+\title[Sun's Conjecture 5.18 and a shifted series]{Sun's Conjecture 5.18 and the shifted Almkvist--Guillera series}
+\date{}
+\subjclass[2020]{Primary 33C20, Secondary 33C05, 11M06}
+\keywords{Ramanujan-type series, derivative sums, hypergeometric functions,
+Mellin transform, harmonic numbers}
+
+\begin{abstract}
+We prove the five derivative identities in Conjecture 5.18 of
+Zhi-Wei Sun. For the shifted Almkvist--Guillera series, normalized
+to have value $375/(4\pi^2)$ at zero, we obtain the expansion
+$375/(4\pi^2)-125t^2+625\pi^2t^4-54250\zeta(3)t^5+O(t^6)$
+predicted by Cohen and Guillera. Summation over a triangular region
+expresses the series in terms of a boundary value and an integral.
+The Taylor expansion of the integrand is nonuniform at one endpoint.
+We isolate the contribution of this endpoint and evaluate the remaining
+integral by computing the Mellin transform of a difference of squares
+of Gauss hypergeometric functions. The vanishing linear coefficient
+also gives the harmonic-number identity in Sun's Conjecture 60(i).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We rescale the summand of the Almkvist--Guillera series
+\cite[(1)]{AG} and extend it to real arguments by setting
+\begin{equation}\label{eq:g}
+ P(x)=532x^2+126x+9,\qquad
+ g(x)=P(x)\frac{\Gamma(6x+1)}{10^{6x}\Gamma(x+1)^6},
+ \qquad x>-\tfrac16 .
+\end{equation}
+Sun \cite[Conjecture~5.18]{Sun} asks for the sums of the first five
+derivatives of $g$ at the nonnegative integers. We evaluate them
+by treating the shift as a single complex variable.
+
+\begin{theorem}\label{thm:main}
+The function $S(t)=\sum_{n=0}^{\infty}g(n+t)$ is holomorphic near $0$ and
+\begin{equation}\label{eq:main}
+ S(t)=\frac{375}{4\pi^2}-125t^2+625\pi^2t^4-54250\zeta(3)t^5+O(t^6).
+\end{equation}
+In particular, the five series in \cite[(5.25)--(5.26)]{Sun}
+converge absolutely and satisfy
+\begin{equation}\label{eq:values}
+ \left(\sum_{n=0}^{\infty}g^{(j)}(n)\right)_{j=1}^5
+ =\bigl(0,-250,0,15000\pi^2,-6510000\zeta(3)\bigr).
+\end{equation}
+\end{theorem}
+
+Almkvist and Guillera \cite[(2), Tables~1 and~3]{AG} predicted
+the expansion through degree four. At $z_0=10^{-6}$ their series is
+$(4/375)S(t)$ and their parameters are $(k,j)=(8/3,160)$.
+The full expansion \eqref{eq:main} occurs without proof in the tables of
+Cohen and Guillera \cite[pp.~10 and 14, entry~8]{CG}.
+Indeed, the five numerator parameters are $j/6$ for $1\le j\le5$,
+and the series argument is $(3/5)^6$. In the notation of \cite[\S6.3]{CG}
+the discriminant is $D=1$ and the coefficients are
+\[
+ (a_0,a_2,a_4,a_5)=(375/4,\,4/3,\,40,\,6944/1125).
+\]
+Thus the coefficients of $t^4$ and $t^5$ are
+$a_0a_4\zeta(2)=625\pi^2$ and $-a_0^2a_5\zeta(3)=-54250\zeta(3)$,
+respectively.
+The term of degree one also has a formulation in terms of harmonic
+numbers, which we give in Corollary~\ref{cor:harmonic}.
+
+An analytic proof and a Lean formalization of the constant term
+are available in \cite{Row}. We use the beta integral and the pair
+of rational functions from \cite[\S\S2 and~8]{Row}.
+Silaev \cite[Remark~3.2]{Sil} reports that deforming the
+constant-term argument recovers the constant and linear coefficients
+but misses boundary terms starting in degree two.
+
+The difficulty is already visible in an integral multiplied by $t^3$.
+Part of its integrand has a third-order zero in $t$ at each fixed
+interior point, yet its integral has a simple pole at $t=0$.
+We isolate this term in Lemma~\ref{lem:uniform}.
+To obtain the integral in the first place, we sum over $m\ge n\ge0$.
+The diagonal gives the required series, while the edge $n=0$ supplies
+the integral. A bilinear differential identity controls both the
+summation and the final Mellin transform. The argument also evaluates
+$S(0)$ directly.
+
+\section{A beta integral and a differential identity}\label{sec:setup}
+
+Write $\rho=(3/5)^6$ and denote the gamma quotient in \eqref{eq:g}
+by $B(x)$, so $g(x)=P(x)B(x)$. For $z=n+t$ with $n\ge0$ and
+$|t|\le1/12$, the recurrence of the gamma function gives
+\[
+ \frac{B(z+1)}{B(z)}
+ =\rho\prod_{j=1}^5\frac{z+j/6}{z+1}.
+\]
+Each factor in the product has modulus at most one. The summands
+are holomorphic on a neighborhood of this closed disk and
+$g(n+t)=O((n+1)^2\rho^n)$ there. Thus $S$ is holomorphic in the
+open disk. Cauchy's estimates justify termwise differentiation at
+zero and give absolute convergence for each derivative sum.
+
+For the integral argument take $t>0$. Put
+\begin{equation}\label{eq:a}
+ \begin{aligned}
+ a(x)&=\frac{\Gamma(6x+1)}
+ {1728^x\Gamma(3x+1)\Gamma(x+1)^3},
+ & J(t)&=1728^t a(t),\\
+ A(x)&=(x+\tfrac16)(x+\tfrac12)(x+\tfrac56),
+ & Q(x)&=(6x+1)P(x).
+ \end{aligned}
+\end{equation}
+Define $x_n=n+t$ and $b_n=a(x_n)/J(t)$. Then
+\begin{equation}\label{eq:rec}
+ (x+1)^3a(x+1)=A(x)a(x),\qquad b_0=1728^{-t}.
+\end{equation}
+The beta integral and the duplication formula give
+\[
+ \int_0^1(1-U^2)^{3x}\dd U
+ =\frac{4^{3x}\Gamma(3x+1)^2}{\Gamma(6x+2)}
+ \qquad(x\ge0).
+\]
+Since $4^3\rho/1728^2=10^{-6}$, multiplication by
+$Q(x)a(x)^2\rho^x$ gives $g(x)$. Summing the nonnegative integrands
+yields
+\begin{equation}\label{eq:radial}
+ \frac{S(t)}{J(t)^2}
+ =\int_0^1\sum_{n\ge0} b_n^2 Q(x_n)
+       \bigl[\rho(1-U^2)^3\bigr]^{x_n}\dd U .
+\end{equation}
+
+For $q>0$ write $\theta_q=q\,\dd/\dd q$ and $L(q)=\log(q/1728)$.
+We often suppress the subscript of $\theta_q$. For $0<q<1$ put
+\[
+ F_t(q)=\sum_{n\ge0} b_n q^{x_n},\qquad
+ \op_q=\theta^3-q A(\theta).
+\]
+All Euler derivatives of this series converge locally uniformly.
+By \eqref{eq:rec} only the first term survives in
+\begin{equation}\label{eq:source}
+ \op_q F_t(q)=t^3 e^{tL(q)}.
+\end{equation}
+Introduce the symmetric bilinear form
+\begin{equation}\label{eq:pair}
+ \pair_q(f,g)=(1-q)\bigl(f\theta^2g+g\theta^2 f
+       -(\theta f)(\theta g)\bigr)
+       -\frac q2\theta(fg)-\frac{5q}{36}fg .
+\end{equation}
+Here $f$ and $g$ are $C^3$ functions of $q$.
+Expanding $A(x)=x^3+\tfrac32 x^2+\tfrac{23}{36}x+\tfrac5{72}$
+and differentiating gives
+\begin{equation}\label{eq:green}
+ \theta\pair_q(f,g)=f\op_q g+g\op_q f.
+\end{equation}
+Thus the pairing is constant when both arguments solve the
+homogeneous equation.
+
+\section{A change of variables}
+
+For $64\le h<\infty$ put
+\begin{equation}\label{eq:params}
+ \begin{aligned}
+ r&=\frac{1728h}{(h+16)^3}, & p&=\frac{1728h^2}{(h+256)^3},\\
+ M&=\sqrt{\frac{h+256}{h+16}}, &
+ U&=\frac{h-64}{\sqrt{(h+16)(h+256)}} .
+ \end{aligned}
+\end{equation}
+We take positive square roots. Then $U$ increases from $0$ to $1$ and
+\begin{equation}\label{eq:product}
+ rp=\rho(1-U^2)^3,\qquad
+ U'=\frac{200(h+64)}{M(h+16)^2(h+256)} ,
+\end{equation}
+where primes denote differentiation with respect to $h$.
+At $h=64$ we have $r=p=u$, where $u=27/125$. As $h$ increases,
+$r$ decreases to $0$, whereas $p$ increases to $1$ at $h=512$
+and then decreases to $0$. The logarithmic derivatives are
+\[
+ \ell_r=\frac{r'}{r}=-\frac{2(h-8)}{h(h+16)},\quad
+ \ell_p=\frac{p'}{p}=\frac{512-h}{h(h+256)},\quad
+ \mu=\frac{M'}{M}=-\frac{120}{(h+16)(h+256)}.
+\]
+
+\begin{lemma}\label{lem:pullback}
+On either interval where $\ell_p\ne0$, regard $h$ as a function of $p$.
+For every three times continuously differentiable function $f$ we have
+\begin{equation}\label{eq:pullback}
+ \ell_p\,\op_p[M f(r)]=\frac{4\ell_r}{M}(\op_r f)(r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the variable $h$, the operator $\theta_p$ is
+$D=\ell_p^{-1}\dd/\dd h$. For $f(r)=r^x$ set
+\[
+ d=\frac{D(Mr^x)}{Mr^x}=\frac{\mu+x\ell_r}{\ell_p}
+ =\frac{2(h-8)(h+256)x+120h}{(h+16)(h-512)} .
+\]
+After division by $\ell_p Mr^x$, the left side of
+\eqref{eq:pullback} becomes
+\[
+ (1-p)(d^3+3d\,Dd+D^2d)
+ -p\left(\tfrac32(d^2+Dd)+\tfrac{23}{36}d+\tfrac5{72}\right).
+\]
+Substituting $d$ and collecting powers of $x$ gives
+\[
+ \frac{8(h-8)}{h-512}
+ \left((1-r)x^3-\tfrac32rx^2-\tfrac{23}{36}rx-\tfrac5{72}r\right).
+\]
+The prefactor is $4\ell_r/(\ell_p M^2)$. This proves the formula
+on $r^x$ for all $x$, hence equates the coefficients of
+$\theta_r^j f$ for $0\le j\le3$.
+\end{proof}
+
+Define a polynomial in $x,y$ by
+\begin{equation}\label{eq:R}
+ \begin{aligned}
+ R_h(x,y)&=\frac{\pair_p(Mr^x,p^y)}{r^xp^y}\\
+ &=M\left[(1-p)(d^2+Dd-dy+y^2)-\tfrac p2(d+y)-\tfrac{5p}{36}\right].
+ \end{aligned}
+\end{equation}
+Although $D$ is singular at $512$, the coefficients of $R_h$ extend
+smoothly across this point. Indeed, set
+\[
+ W=\frac{1-p}{\ell_p^2}=\frac{h^2(h+64)}{h+256}.
+\]
+In the variable $h$, formula \eqref{eq:pair} reads
+\[
+ \pair_p(f,g)=W(fg''+gf''-f'g')+\tfrac12 W'(fg)'-\tfrac{5p}{36}fg.
+\]
+For $f=Mr^x$ and $g=p^y$, the logarithmic derivatives and their
+first derivatives are $O_{x,y}(h^{-1})$ and $O_{x,y}(h^{-2})$,
+respectively. Thus the coefficients of $R_h$ are bounded at infinity,
+as are their derivatives, since the coefficients are rational functions
+of $h$ times $M$. Using \eqref{eq:green} and \eqref{eq:pullback}
+and extending by continuity, we obtain for every $h\ge64$
+\begin{equation}\label{eq:Rderiv}
+ \begin{aligned}
+ \partial_h R_h+(x\ell_r+y\ell_p)R_h
+ &=\frac{4\ell_r}{M}\{x^3-rA(x)\}\\
+ &\quad+M\ell_p\{y^3-pA(y)\}.
+ \end{aligned}
+\end{equation}
+
+\section{Summation over a triangle}
+
+The two terms on the right of \eqref{eq:Rderiv} telescope in different
+directions. We first record the polynomial that combines their
+contributions along the diagonal.
+
+\begin{lemma}\label{lem:diagonal}
+Set
+\[
+ \begin{aligned}
+ V(h)&=5h^3+1736h^2+956416h+2621440,\\
+ N(h,x)&=-8V(h)x^2+288h(43h-4352)x+144h(13h-512),\\
+ k_h(x)&=\frac{M N(h,x)}{15(h+256)^3}.
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{eq:k}
+ \partial_h k_h+x(\ell_r+\ell_p)k_h
+ +\frac{4\ell_r}{M}x^3-M\ell_p p A(x)=-\frac{U'}{375}Q(x).
+\end{equation}
+At $h=64$ we have
+\begin{equation}\label{eq:sym}
+ \begin{aligned}
+ R_{64}(x,y)&=\frac{196(x^2+xy+y^2)+15(x+y)-3}{125},\\
+ k_{64}(x)&=-\tfrac12 R_{64}(x,x).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Divide \eqref{eq:k} by $M$ and clear denominators using
+\eqref{eq:product}. The resulting polynomial identity is
+\[
+ \begin{aligned}
+ &h(h+16)(h+256)\partial_h N-3\bigl[h(h+56)+x(h^2-4096)\bigr]N\\
+ &\quad=120(h-8)(h+16)(h+256)^3x^3-25920h^2(h+16)(h-512)A(x)\\
+ &\qquad\quad-8h(h+64)(h+256)^2 Q(x).
+ \end{aligned}
+\]
+Comparing the coefficients of $x^3,x^2,x$ successively gives the
+displayed coefficients of $N$ in descending order. The constant
+terms on both sides reduce to
+$-1872h^4+851328h^3+7667712h^2-301989888h$.
+Finally, substitute $h=64$ in \eqref{eq:R} and in $k_h$.
+\end{proof}
+
+\begin{samepage}
+\begin{proposition}\label{prop:triangle}
+For $t>0$ let
+\begin{equation}\label{eq:boundary}
+ E_0(t)=\frac12\pair_p\bigl(MF_t(r),F_t(p)\bigr)\big|_{h=64}.
+\end{equation}
+Then
+\begin{equation}\label{eq:integral}
+ \frac{S(t)}{375J(t)^2}
+ =E_0(t)+t^3\int_{64}^{\infty}e^{tL(p)} M F_t(r)\ell_p\dd h .
+\end{equation}
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+Write $w_n(q)=b_n q^{x_n}$ and define
+\begin{equation}\label{eq:E}
+ \begin{aligned}
+ E(h)={}&\sum_{m\ge n\ge0}w_m(r)w_n(p)R_h(x_m,x_n)\\
+       &+\sum_{n\ge0}w_n(r)w_n(p)k_h(x_n).
+ \end{aligned}
+\end{equation}
+For fixed $t>0$ we have $0<b_n\le b_0$, $0<r\le u<1$ and
+$0<p\le1$. A summand of the double sum and its first derivative
+are bounded in absolute value by $C_t(1+m)^3u^m$, since $n\le m$
+and the coefficients of $R_h$ and their derivatives are bounded.
+There are $m+1$ terms for each $m$, and the same estimate with $m=n$
+holds for the single sum. Thus we may differentiate termwise even
+at $p=1$. Each summand tends to zero as $h\to\infty$, so $E(h)\to0$.
+At $h=64$ the two arguments $r,p$ coincide and \eqref{eq:sym}
+turns \eqref{eq:E} into half the sum over all $m,n\ge0$.
+By \eqref{eq:R} this is precisely $E_0(t)$.
+
+To differentiate the double sum, apply \eqref{eq:Rderiv} and use
+$q A(x_n)w_n(q)=x_{n+1}^3w_{n+1}(q)$ from \eqref{eq:rec}. For $n\le N$
+and $m\ge0$ the two summations give
+\[
+ \begin{aligned}
+ \sum_{m=n}^{N} w_m(r)\{x_m^3-rA(x_m)\}
+   &=x_n^3w_n(r)-x_{N+1}^3w_{N+1}(r),\\
+ \sum_{n=0}^{m} w_n(p)\{x_n^3-pA(x_n)\}
+   &=t^3e^{tL(p)}-pA(x_m)w_m(p).
+ \end{aligned}
+\]
+In the triangle $0\le n\le m\le N$, the upper boundary from the
+first sum contributes
+\[
+ -\frac{4\ell_r}{M}x_{N+1}^3w_{N+1}(r)\sum_{n=0}^{N}w_n(p)
+ =O_t\bigl((N+1)^4u^{N+1}\bigr).
+\]
+Letting $N\to\infty$ leaves two terms on the diagonal and one
+along the edge $n=0$. Combining the diagonal terms with the
+derivative of the single sum in \eqref{eq:E} by \eqref{eq:k} gives
+\[
+ E'(h)=t^3 e^{tL(p)}\ell_p M F_t(r)
+ -\frac{U'}{375}\sum_{n\ge0} b_n^2(rp)^{x_n}Q(x_n).
+\]
+The first term is $O_t(h^{-1-3t})$ at infinity, since
+$p=O(h^{-1})$, $r=O(h^{-2})$ and $\ell_p=O(h^{-1})$.
+Integrating from $64$ to infinity and using
+\eqref{eq:product} and \eqref{eq:radial} proves \eqref{eq:integral}.
+\end{proof}
+
+\section{Homogeneous solutions on the two branches}
+
+For $0<q<1$ set
+\[
+ H(v)={}_2F_1\left(\tfrac16,\tfrac56;1;v\right),\qquad
+ v=\frac{1-\sqrt{1-q}}{2},\qquad G(q)=H(v),\quad Z(q)=H(1-v).
+\]
+The Gauss equation $v(1-v)H''+(1-2v)H'-\tfrac5{36}H=0$, with
+derivatives taken in $v$, is invariant under $v\mapsto1-v$.
+Using $q=4v(1-v)$ gives, for $Y=G,Z$,
+\[
+ (1-q)\theta^2Y=\tfrac q2\theta Y+\tfrac{5q}{144}Y.
+\]
+Differentiating products of solutions now yields
+$\op_q\phi_j=0$ for the three functions
+\begin{equation}\label{eq:phi}
+ \phi_0=G^2,\qquad \phi_1=-2\pi GZ,\qquad \phi_2=2\pi^2 Z^2 .
+\end{equation}
+
+As $q\downarrow0$ we have $G(q)=1+O(q)$. The continuation formula
+\cite[Eq.~15.8.10 with $m=0$]{DLMF} gives
+\[
+ Z(q)=\frac{2\psi(1)-\psi(1/6)-\psi(5/6)-\log v}{2\pi}
+       +O\bigl(v(1+|\log v|)\bigr),
+ \qquad \psi=\Gamma'/\Gamma .
+\]
+The multiplication formula for $\psi$ \cite[Eq.~5.5.9]{DLMF} gives
+$2\psi(1)-\psi(1/6)-\psi(5/6)=\log432$.
+Since $v=q/4+O(q^2)$, we obtain
+\begin{equation}\label{eq:asym}
+ \phi_j(q)=\frac{L(q)^j}{j!}
+ +O\bigl(q(1+|L(q)|^2)\bigr),\qquad 0\le j\le2 .
+\end{equation}
+The error satisfies the same bound after one or two Euler derivatives,
+by the convergent logarithmic series in the continuation formula.
+The distinct leading powers show that the $\phi_j$ form a basis of
+solutions. By \eqref{eq:green} their pairings are constant. Evaluating
+them at the limit $q\downarrow0$ gives
+\begin{equation}\label{eq:matrix}
+ \bigl(\pair_q(\phi_i,\phi_j)\bigr)_{0\le i,j\le2}
+ =\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+\end{equation}
+
+\begin{lemma}\label{lem:branches}
+For $h>512$ we have
+\begin{equation}\label{eq:second}
+ M\phi_j(r)=2^j\phi_j(p)\qquad(0\le j\le2).
+\end{equation}
+For $64\le h<512$ the transformation is
+\begin{equation}\label{eq:first}
+ M\bigl(\phi_0(r),\phi_1(r),\phi_2(r)\bigr)
+ =\left(\frac{\phi_2(p)}{2\pi^2},\,2\phi_1(p),\,8\pi^2\phi_0(p)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $h>512$ each left side in \eqref{eq:second}, viewed as a
+function of $p$, solves the homogeneous equation by
+Lemma~\ref{lem:pullback}. As $h\to\infty$,
+\[
+ M=1+O(p),\qquad
+ \frac{r}{1728}=\left(\frac{p}{1728}\right)^2(1+O(p)).
+\]
+Thus the difference of the two sides of \eqref{eq:second} tends
+to zero by \eqref{eq:asym}. No nonzero linear combination of the
+$\phi_j(p)$ has this property. This proves \eqref{eq:second}.
+
+To continue in $h$ through $512$, observe that
+\[
+ \sqrt{1-p}=\frac{(h-512)\sqrt{h+64}}{(h+256)^{3/2}}\qquad(h>512).
+\]
+The right side continues analytically and changes sign.
+Since $H$ is analytic at $1/2$, continuation exchanges $G(p)$
+and $Z(p)$ relative to the positive square root for $h<512$.
+The left side of \eqref{eq:second} is analytic through $512$
+because $r\le u<1$. Substitution in \eqref{eq:phi} now proves
+\eqref{eq:first}.
+\end{proof}
+
+\section{The boundary value and the endpoint correction}
+
+We compute the two terms in \eqref{eq:integral} as $t\downarrow0$.
+For the increasing and decreasing branches of $p$, respectively, set
+\begin{equation}\label{eq:XY}
+ \begin{aligned}
+ X_t(q)&=\frac{\phi_2(q)}{2\pi^2}+2t\phi_1(q)+8\pi^2t^2\phi_0(q),\\
+ Y_t(q)&=\phi_0(q)+2t\phi_1(q)+4t^2\phi_2(q).
+ \end{aligned}
+\end{equation}
+
+\subsection{The value at \texorpdfstring{$h=64$}{h=64}}
+Let $\alpha\phi_0+\beta\phi_1+\gamma\phi_2$ agree with $F_t$ and
+its first two Euler derivatives at $q=u$. The coefficients are
+unique since $u$ is an ordinary point and the $\phi_j$ form a basis.
+For $t>0$ put
+\[
+ I_j(t)=\int_0^u e^{tL(q)}\phi_j(q)\frac{\dd q}{q}.
+\]
+By \eqref{eq:source} and \eqref{eq:green},
+$\theta\pair_q(F_t,\phi_j)=t^3e^{tL(q)}\phi_j$.
+The pairing tends to zero at $0$ by \eqref{eq:asym}, since
+$\theta^kF_t=O_t(q^t)$ for $0\le k\le2$.
+Integrating and applying \eqref{eq:matrix} at $u$ yields
+\begin{equation}\label{eq:abg}
+ \alpha=t^3 I_2(t),\qquad \beta=-t^3 I_1(t),\qquad \gamma=t^3 I_0(t).
+\end{equation}
+The errors in \eqref{eq:asym} are integrable against $\dd q/q$.
+The leading polynomials in $L(q)$ can be integrated up to $1728$
+at a cost of $O(1)$ in each $I_j$. Since
+\[
+ \int_0^{1728} e^{tL(q)}\frac{L(q)^j}{j!}\frac{\dd q}{q}
+ =\frac{(-1)^j}{t^{j+1}},
+\]
+we have $(\alpha,\beta,\gamma)=(1,t,t^2)+O(t^3)$.
+
+In \eqref{eq:boundary} we may replace both occurrences of $F_t$ by
+the matching homogeneous solution. Only derivatives up to order two
+occur, and $p'(64)\ne0$, so the chain rule applies also to the first
+argument. By \eqref{eq:first} its coefficient vector is
+$(8\pi^2\gamma,2\beta,\alpha/(2\pi^2))$. Pairing with
+$(\alpha,\beta,\gamma)$ by \eqref{eq:matrix} gives
+\begin{equation}\label{eq:E0}
+ E_0(t)=\frac{\alpha^2}{4\pi^2}-\beta^2+4\pi^2\gamma^2 .
+\end{equation}
+The linearization of this quadratic form at $(1,t,t^2)$ has error
+$O(t^6)$ because each coordinate changes by $O(t^3)$. Substituting
+\eqref{eq:abg} in the linearization gives
+\begin{equation}\label{eq:edge}
+ E_0(t)=-\left(\frac1{4\pi^2}-t^2+4\pi^2t^4\right)
+   +t^3\int_0^u e^{tL(q)}X_t(q)\frac{\dd q}{q}+O(t^6).
+\end{equation}
+
+\subsection{The integral near \texorpdfstring{$p=0$}{p=0}}
+For fixed $0<q<1$ we have
+\begin{equation}\label{eq:fixed}
+ F_t(q)=\phi_0(q)+t\phi_1(q)+t^2\phi_2(q)+O(t^3).
+\end{equation}
+Indeed, for $|t|\le1/8$ the recurrence \eqref{eq:rec} gives
+$|b_{n+1}/b_n|\le1$, so the coefficients $b_n$ are holomorphic and
+uniformly bounded there. The series and its Euler derivatives
+converge uniformly for $q$ in compact subintervals of $(0,1)$.
+By \eqref{eq:source} the Taylor coefficients of degrees zero through
+two solve the homogeneous equation. The term $n=0$ is $e^{tL(q)}$,
+and the contribution of $n\ge1$ to each of these three coefficients
+is $O(q(1+|L(q)|^2))$ as $q\downarrow0$, by Cauchy's estimates on
+$\sum_{n\ge1}b_n q^n$ and expansion of $q^t$.
+Comparison with \eqref{eq:asym} proves \eqref{eq:fixed} locally
+uniformly in $q$.
+
+\begin{lemma}\label{lem:uniform}
+Define
+\[
+ C_t(p)=e^{2tL(p)}-1-2tL(p)-2t^2L(p)^2 .
+\]
+Uniformly on each indicated interval, for $0<t<1/16$ we have
+\begin{equation}\label{eq:uniform}
+ MF_t(r)=
+ \begin{cases}
+ X_t(p)+O(t^3),&64\le h\le512,\\
+ Y_t(p)+C_t(p)+O(t^3p^{1/2}),&512\le h<\infty .
+ \end{cases}
+\end{equation}
+Values at $p=1$ are understood by continuity. Moreover,
+\begin{equation}\label{eq:correction}
+ t^3\int_1^0 e^{tL(p)}C_t(p)\frac{\dd p}{p}
+ =\frac83t^2+O(t^6).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the first interval $r$ stays in a compact subinterval of
+$(0,1)$, so \eqref{eq:first} and \eqref{eq:fixed} give the first
+estimate. On the second interval, as $p\downarrow0$, we have
+$L(r)=2L(p)+O(p)$ and $M=1+O(p)$. For complex $|t|\le1/8$,
+division of the defining series by its first term gives
+$F_t(r)=e^{tL(r)}(1+O(r))$ uniformly. Consequently,
+\[
+ MF_t(r)-e^{2tL(p)}=O(p^{3/4})
+\]
+because $|e^{2tL(p)}|=O(p^{-1/4})$. By \eqref{eq:asym},
+\[
+ Y_t(p)-\bigl(1+2tL(p)+2t^2L(p)^2\bigr)
+ =O\bigl(p(1+|L(p)|^2)\bigr).
+\]
+Hence $MF_t(r)-Y_t(p)-C_t(p)$ is $O(p^{1/2})$ throughout the
+disk. This bound extends to $p$ away from $0$ by continuity.
+For each fixed $p$, the coefficients of degrees zero through two
+vanish by \eqref{eq:second} and \eqref{eq:fixed}. If the bound on
+$|t|=1/8$ is $Kp^{1/2}$, Cauchy's estimates bound the difference by
+$Kp^{1/2}(8t)^3/(1-8t)$ for $0<t<1/16$. This proves the second
+estimate of \eqref{eq:uniform}.
+
+Finally, $C_t(p)=O(t^3)$ uniformly for $1\le p\le1728$. Extending
+the next integral to $1728$ and setting $v=L(p)$ gives
+\[
+ \begin{aligned}
+ \int_0^1 e^{tL(p)}C_t(p)\frac{\dd p}{p}
+ &=\int_{-\infty}^0 e^{tv}\bigl(e^{2tv}-1-2tv-2t^2v^2\bigr)\dd v+O(t^3)\\
+ &=\frac{1/3-1+2-4}{t}+O(t^3)=-\frac{8}{3t}+O(t^3).
+ \end{aligned}
+\]
+Reversing the limits proves \eqref{eq:correction}.
+\end{proof}
+
+The error in the second line of \eqref{eq:uniform} contributes only
+$O(t^6)$ to \eqref{eq:integral}, since $p^{1/2}$ is integrable against
+$\dd p/p$ and $e^{tL(p)}\le1$. Dropping $C_t$ on the
+basis of its pointwise order $O(t^3)$ would change the coefficient
+of $t^2$.
+
+\section{The Mellin transform and the Taylor coefficients}
+
+Put
+\[
+ \Delta(q)=Z(q)^2-G(q)^2,\qquad
+ I(t)=\int_0^1 q^{t-1}\Delta(q)\dd q \quad (t>0).
+\]
+The integral converges by \eqref{eq:asym} and continuity at $1$.
+
+\begin{lemma}\label{lem:mellin}
+For every $t>0$,
+\begin{equation}\label{eq:mellin}
+ I(t)=\frac{1}{2\pi^2 t^3a(t)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\op_q\Delta=0$ and $\op_q q^t=q^t(t^3-qA(t))$,
+integration of \eqref{eq:green} gives
+\begin{equation}\label{eq:Irec}
+ t^3 I(t)-A(t)I(t+1)=\left[\pair_q(q^t,\Delta)\right]_{0}^{1}.
+\end{equation}
+The lower limit vanishes by \eqref{eq:asym}. At the upper limit,
+$\Delta$ is an odd analytic function of $s=\sqrt{1-q}$ because
+changing the sign of $s$ exchanges $G$ and $Z$. Write
+$\Delta=c s+O(s^3)$. The potentially singular terms in
+\eqref{eq:pair} combine through
+\[
+ (1-q)\theta^2\Delta-\tfrac q2\theta\Delta
+ =\frac{q^2}{4}\frac{\dd^2\Delta}{\dd s^2}
+  -\frac{qs}{2}\frac{\dd\Delta}{\dd s}=O(s).
+\]
+All remaining terms in the pairing tend to zero, since
+$\theta\Delta=O(s^{-1})$ and $1-q=s^2$. This proves that
+the right side of \eqref{eq:Irec} vanishes.
+
+By \eqref{eq:rec} and \eqref{eq:Irec}, the function $t^3a(t)I(t)$
+has period one on $(0,\infty)$. The expansion at $q=1$ gives
+\[
+ I(t)=c\,\mathrm B(t,3/2)+O(t^{-5/2})\qquad(t\to\infty),
+\]
+where $\mathrm B$ denotes the beta function. Indeed, the contribution
+from $q\le1/2$ is exponentially small, and on $[1/2,1]$ the error is
+bounded by a constant times $\mathrm B(t,5/2)$. Stirling's formula
+gives $t^{3/2}a(t)\to1/(2\pi^{3/2})$ and
+$t^{3/2}\mathrm B(t,3/2)\to\Gamma(3/2)$.
+The periodic function therefore has a limit at infinity and is constant.
+
+To determine the constant, we apply \eqref{eq:asym} to obtain
+\[
+ \Delta(q)=\frac{L(q)^2}{4\pi^2}-1+O\bigl(q(1+|L(q)|^2)\bigr).
+\]
+Since $\int_0^1 q^{t-1}\log^2 q\dd q=2/t^3$ and $a(0)=1$,
+letting $t\downarrow0$ gives $t^3a(t)I(t)\to1/(2\pi^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In \eqref{eq:integral} use $\ell_p\dd h=\dd p/p$ and split the
+integral at $h=512$. The integral of $X_t$ from $0$ to $u$ in
+\eqref{eq:edge} joins the one from $u$ to $1$ in
+\eqref{eq:uniform}. The return from $1$ to $0$ subtracts the
+integral of $Y_t$ and adds \eqref{eq:correction}. Now
+\[
+ X_t-Y_t=(1-8\pi^2t^2)\Delta
+\]
+by \eqref{eq:phi} and \eqref{eq:XY}. Thus
+\[
+ \frac{S(t)}{375J(t)^2}
+ =-\frac1{4\pi^2}+\frac{11}3t^2-4\pi^2t^4
+   +t^3(1-8\pi^2t^2)\,1728^{-t}I(t)+O(t^6).
+\]
+Substituting \eqref{eq:mellin} and using $J(t)=1728^t a(t)$ gives
+\begin{equation}\label{eq:reduction}
+ \frac{S(t)}{375}
+ = J(t)^2\left(-\frac1{4\pi^2}+\frac{11}3 t^2-4\pi^2t^4\right)
+   +\frac{J(t)}{2\pi^2}(1-8\pi^2t^2)+O(t^6).
+\end{equation}
+Write $J(t)=1+\delta$. By the expansion of $\log\Gamma(1+z)$
+\cite[Eq.~5.7.3]{DLMF} we have, for $|t|<1/6$,
+\[
+ \begin{aligned}
+ \log J(t)&=\sum_{k\ge2}
+   \frac{(-1)^k\zeta(k)}{k}(6^k-3^k-3)t^k,\\
+ \delta&=2\pi^2 t^2-62\zeta(3)t^3+O(t^4).
+ \end{aligned}
+\]
+The coefficient of $\delta$ in \eqref{eq:reduction} is divisible
+by $t^2$, so only the two displayed terms of $\delta$ are needed.
+Expanding gives
+\[
+ \begin{aligned}
+ \frac{S(t)}{375}
+ &=\frac1{4\pi^2}-\frac{t^2}3-4\pi^2t^4
+     +\frac{10}3t^2\delta-\frac{\delta^2}{4\pi^2}+O(t^6)\\
+ &=\frac1{4\pi^2}-\frac{t^2}3+\frac53\pi^2t^4
+     -\frac{434}3\zeta(3)t^5+O(t^6).
+ \end{aligned}
+\]
+Although obtained for $t\downarrow0$, this expansion determines
+the Taylor coefficients by holomorphy at $0$ from
+Section~\ref{sec:setup}. Multiplying by $375$ proves
+\eqref{eq:main}. Termwise differentiation gives \eqref{eq:values}.
+\end{proof}
+
+\begin{corollary}[Sun's Conjecture~60(i) {\cite[Eq.~(168)]{Harm}}]\label{cor:harmonic}
+Let $H_n=\sum_{j=1}^n1/j$ and $H_0=0$. Then
+\[
+ \sum_{n=0}^{\infty}
+ \frac{(6n)!}{10^{6n}(n!)^6}
+ \bigl(3P(n)(H_{6n}-H_n)+532n+63\bigr)
+ =\frac{1125\log 10}{4\pi^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Denote the sum by $T$. The factorial quotient $(6n)!/(n!)^6$
+equals $\binom{2n}{n}^2\binom{3n}{n}^2\binom{6n}{3n}$.
+Differentiating \eqref{eq:g} and using
+$\psi(6n+1)-\psi(n+1)=H_{6n}-H_n$ gives
+$S'(0)=2T-6\log(10)S(0)$. The claim follows from \eqref{eq:main}.
+\end{proof}
+
+\section*{Use of artificial intelligence and computational checks}
+
+Drawing on the cited sources, OpenAI Codex developed the entire
+proof presented here, wrote the manuscript, reviewed the argument,
+and wrote and ran the verification scripts. The checks included symbolic identities in
+SymPy, numerical integration with mpmath, and interval calculations
+using Arb through python-flint. The proof is analytic and uses no
+numerical assumptions. The argument for the shifted series has
+not undergone independent human review or formal verification.
+
+\begin{thebibliography}{9}
+
+\bibitem{AG}
+G.~Almkvist and J.~Guillera,
+\emph{Ramanujan-like series for $1/\pi^2$ and string theory},
+Experiment. Math. \textbf{21} (2012), no.~3, 223--234.
+\href{https://doi.org/10.1080/10586458.2012.656059}{doi:10.1080/10586458.2012.656059}.
+\href{https://arxiv.org/abs/1009.5202v3}{arXiv:1009.5202v3}.
+
+\bibitem{CG}
+H.~Cohen and J.~Guillera,
+\emph{Rational hypergeometric Ramanujan identities for $1/\pi^c$:
+survey and generalizations}, preprint, 2021.
+\href{https://arxiv.org/abs/2101.12592v1}{arXiv:2101.12592v1}.
+
+\bibitem{Row}
+Hodge project,
+\emph{A rational contour proof of a Ramanujan-type $1/\pi^2$ identity},
+scalar Row12 manuscript, 13 October 2026.
+\href{https://github.com/NERV-WMY/pi2-lean/blob/89a161a4f6526bea4605fdf6b2b1156e34ca7d11/docs/ROW12_PROOF.tex}{NERV-WMY/pi2-lean, commit \texttt{89a161a}, \texttt{docs/ROW12\_PROOF.tex}}.
+See also the
+\href{https://github.com/NERV-WMY/pi2-lean/blob/89a161a4f6526bea4605fdf6b2b1156e34ca7d11/Row12/ScalarEvaluation.lean}{Lean statements in \texttt{Row12/ScalarEvaluation.lean}}.
+
+\bibitem{DLMF}
+F.~W.~J. Olver et al. (eds.),
+\emph{NIST Digital Library of Mathematical Functions},
+release 1.2.9, 15 December 2026,
+\href{https://dlmf.nist.gov/5.5.E9}{5.5.9},
+\href{https://dlmf.nist.gov/5.7.E3}{5.7.3} and
+\href{https://dlmf.nist.gov/15.8.E10}{15.8.10}.
+
+\bibitem{Sil}
+A.~Silaev,
+\emph{An algebraic cycle at a Guillera point of the Dwork pencil
+and the arithmetic of its Asai motive}, manuscript, December 2026.
+\href{https://github.com/chromealex/hodge/blob/bcd04d370859ed051d177f5aacc3adeb575b84e6/submissions/rnt-guillera/guillera-hodge-rnt.tex}{chromealex/hodge, commit \texttt{bcd04d3}, \texttt{guillera-hodge-rnt.tex}}.
+
+\bibitem{Harm}
+Z.-W. Sun, \emph{Series with summands involving harmonic numbers},
+in M.~B. Nathanson (ed.), \emph{Combinatorial and Additive Number
+Theory VI}, Springer Proc. Math. Stat. \textbf{464}, Springer,
+Cham, 2025, 413--460.
+\href{https://doi.org/10.1007/978-3-031-65064-2_21}{doi:10.1007/978-3-031-65064-2\_21}.
+\href{https://arxiv.org/abs/2210.07238v9}{arXiv:2210.07238v9}.
+
+\bibitem{Sun}
+Z.-W. Sun, \emph{Various conjectural series identities}, preprint, 2026.
+\href{https://arxiv.org/abs/2603.29973v3}{arXiv:2603.29973v3}.
+
+\end{thebibliography}
+
+\end{document}
