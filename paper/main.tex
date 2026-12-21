@@ -6,6 +6,7 @@
 \usepackage{amssymb}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \hypersetup{pdftitle={Derivative sums for a Ramanujan-type series and Sun's Conjecture 5.24}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -27,9 +28,9 @@ Legendre polynomials, Riemann zeta function}
 \date{}
 
 \begin{abstract}
-We present an AI-generated proof candidate for the five derivative
-identities in Conjecture 5.24 of Zhi-Wei Sun. Independent human review
-is pending.
+We prove the five derivative identities in Conjecture 5.24 of
+Zhi-Wei Sun. The identities and the complex expansion used to derive
+them have been formalized in Lean 4.
 The sum of the translates of the underlying gamma quotient has expansion
 $12/\pi^2-6t^2+8\pi^2t^4-252\zeta(3)t^5+O(t^6)$.
 A Wilf--Zeilberger pair relates this sum to the alternating series in
@@ -672,13 +673,23 @@ Multiplying them by $j!$ gives \eqref{eq:sums}. In particular,
 \]
 \end{proof}
 
-\section*{Use of AI and computational tools}
-OpenAI Codex developed the mathematical argument, including the WZ pair
-in Section~\ref{sec:wz}, drafted the manuscript, and wrote and ran the
-verification scripts. The checks use SymPy for symbolic identities and
-mpmath and Arb (via Python-FLINT) for numerical calculations. The
-argument does not rely on the numerical results. This proof candidate
-awaits independent human review and has not been formally verified.
+\section*{Formal verification and authorship}
+In Lean~4.24.0 with Mathlib~v4.24.0,
+\href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Sun524.lean}{\texttt{Sun524.sun\_conjecture\_5\_24}}
+proves the five identities in \eqref{eq:sums}.
+The \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Audit.lean}{statement audit} spells out the gamma
+quotient and uses Mathlib's Riemann zeta function. In the same namespace,
+\texttt{absolute\_convergence} covers every derivative order and
+\texttt{main\_expansion} gives \eqref{eq:main} for complex shifts.
+The \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Replay.lean}{kernel replay} checks the local declarations
+with the external libraries preloaded. The
+\href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/README.md}{proof guide} describes the treatment of the
+limiting row and the Legendre moments.
+
+The author requested this investigation. OpenAI Codex developed the
+argument, including the WZ pair in Section~\ref{sec:wz}, wrote the
+manuscript and Lean proofs, and ran symbolic and numerical checks
+with SymPy, mpmath and Arb. Independent human review is pending.
 
 \begin{thebibliography}{9}
 

@@ -4,9 +4,9 @@
 
 **Derivative sums for a Ramanujan-type series and Sun’s Conjecture 5.24**
 
-[Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Standalone ZIP](paper/Sun524-source.zip) · [Verification scripts](verification/)
+[Read the paper (PDF, 10 pages)](paper/Sun524.pdf) · [LaTeX source](paper/main.tex) · [Standalone ZIP](paper/Sun524-source.zip) · [Checksums](paper/SHA256SUMS.txt) · [Verification scripts](verification/)
 
-**AI-generated proof candidate.** OpenAI Codex developed the mathematical argument, drafted the manuscript, and wrote and ran the verification scripts. Independent human review is pending. A subsequent [Lean 4 proof of all five identities](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun524/lean) is available on the `lean/sun524` branch. This repository makes no claim of priority.
+[`Sun524.sun_conjecture_5_24`](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Sun524.lean) proves all five derivative sums. The [statement audit](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Audit.lean) displays the gamma quotient and uses Mathlib’s Riemann zeta function directly. The [proof guide](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/README.md) explains how the Lean argument handles the limiting row, the bilateral sum and the Legendre moments.
 
 ## Conjecture 5.18
 
@@ -26,13 +26,32 @@ $$
 \left(0,-250,0,15000\pi^2,-6510000\zeta(3)\right).
 $$
 
-**[Lean 4 formalization of the manuscript](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518-manuscript/lean/Manuscript)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/AuditManuscript.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/Manuscript.lean) · [Check proof dependencies and replay](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/ReplayManuscript.lean)
+**[Lean 4 formalization of the manuscript](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/Manuscript)** · [Check the statements](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/AuditManuscript.lean) · [Main theorems](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/Manuscript.lean) · [Check proof dependencies and replay](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/ReplayManuscript.lean)
 
-The `lean/sun518-manuscript` branch follows Sections 2–7 through the triangular sum, analytic continuation across the two branches, the endpoint correction and the Mellin transform. It proves all five identities, absolute convergence, the complex expansion through degree five and the harmonic-number corollary. The [section guide](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/lean/sun518-manuscript/lean/Manuscript/README.md) explains the formal choices and gives commands to reproduce the checks.
+`Sun518.MS.sun_conjecture_5_18` proves all five derivative sums. Its proof follows Sections 2–7 through the triangular sum, analytic continuation across the two branches, the endpoint correction and the Mellin transform. The formalization also proves absolute convergence, the complex expansion through degree five and the harmonic-number corollary. The [section guide](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/Manuscript/README.md) explains the formal choices and gives commands to reproduce the checks.
 
-The [earlier Lean proof](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/lean/sun518/lean/Sun518) uses a different argument for Sections 5–7. The PDF preserves the original manuscript and its verification note from the time of writing.
+The [earlier Lean proof](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/bff1d1d1c5c65a508b65efecfb98fb05c056e2c6/lean/Sun518) uses a different argument for Sections 5–7.
 
-OpenAI Codex developed the proof, wrote the manuscript and verification scripts, and produced the Lean formalization. The last page describes the use of AI. Independent human review is pending. This is a public manuscript, with no claim of priority or journal acceptance.
+## Lean verification for both papers
+
+The [5.24 replay](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean/Replay.lean) checked 1,071 declarations from 77 local modules. The [5.18 replay](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/ReplayManuscript.lean) checked 1,645 declarations from 110 local modules and confirmed all 39 required dependencies of the manuscript proof. The scripts preload external libraries, skip compiler-generated recursion helpers and recheck the mathematical declarations in a fresh Lean kernel. The audits report only `propext`, `Classical.choice` and `Quot.sound`.
+
+To reproduce both checks in a separate checkout with [elan](https://github.com/leanprover/elan), use the combined revision below. It includes the same 5.24 proofs and audit scripts as [the 5.24 revision](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/tree/d42dc1ea6b5d9671b4e6a9bbd7ef068deec97e08/lean). Both use Lean 4.24.0 and Mathlib v4.24.0.
+
+```sh
+git clone --branch lean/sun518-manuscript https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper.git sun-lean
+cd sun-lean
+git checkout --detach d6aeb99fa5422468d062148b4f3318378ddeaf06
+cd lean
+lake exe cache get
+lake build Sun524 Manuscript
+lake env lean Audit.lean
+lake env lean --run Replay.lean
+lake env lean AuditManuscript.lean
+lake env lean --run ReplayManuscript.lean
+```
+
+The author requested the investigations. OpenAI Codex developed both arguments, wrote the manuscripts, Lean proofs and verification scripts, and ran the checks. Independent human review is pending. No claim of priority or journal acceptance is made.
 
 ## Details for Conjecture 5.24
 
@@ -45,7 +64,7 @@ g(x)=\frac{92x^3+54x^2+12x+1}{6x+1}
 \frac{\Gamma(2x+1)^8\Gamma(3x+1)}{256^x\Gamma(x+1)^{13}\Gamma(6x+1)},
 $$
 
-the proposed argument gives a single Taylor expansion near zero,
+the paper derives a single Taylor expansion near zero,
 
 $$
 S(t)=\sum_{n=0}^{\infty}g(n+t)
@@ -65,11 +84,11 @@ $$
 
 - **Sections 2–4** use a Wilf–Zeilberger pair to relate the translated sum to the alternating series in Sun’s Conjecture 5.13. The limiting row contributes $6/\pi^2$. The initial row contributes $84\zeta(3)$ to the fifth Taylor coefficient.
 - **Sections 5–6** derive the needed expansion of the alternating series using a bilateral sum and odd Legendre moments. The expansion also follows from [Patel, Theorem 3.3](https://doi.org/10.5281/zenodo.21460870).
-- **Section 7** combines the two fifth-order contributions. The factor $5!$ converts $(-336+84)\zeta(3)$ into the proposed fifth derivative sum.
+- **Section 7** combines the two fifth-order contributions. The factor $5!$ converts $(-336+84)\zeta(3)$ into the fifth derivative sum.
 
 ### Reproduce the checks
 
-The [v1.0.0 release](https://github.com/nogongpal-pixel/Sun-Conjecture-5.2-paper/releases/tag/v1.0.0) links to the PDF, a standalone ZIP containing only `main.tex`, and their [checksums](paper/SHA256SUMS.txt). The full repository archive includes the scripts below.
+The [tagged releases](https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/releases) preserve earlier versions. The checksums in this branch cover the files linked above. Each standalone source ZIP contains only `main.tex`.
 
 Run from the repository root. The checks were tested on Linux with Python 3.12, GNU Make and the versions pinned in [requirements.txt](requirements.txt).
 
@@ -90,4 +109,13 @@ make check PYTHON=.venv/bin/python
 
 The numerical checks bound discrepancies at finite precision. They cannot establish exact equality or validate every analytic step in the paper.
 
-To rebuild the PDF with TeX Live, run `make pdf`. This runs pdfLaTeX three times and replaces `paper/Sun524.pdf`. Check the original files with `make hashes` before rebuilding because PDF metadata can change.
+### Rebuild either PDF
+
+Extract the corresponding source ZIP in an empty directory and run the following with TeX Live. The timestamp matches this revision. PDF bytes can vary across TeX installations.
+
+```sh
+export SOURCE_DATE_EPOCH=1797811200 FORCE_SOURCE_DATE=1 TZ=UTC
+for pass in 1 2 3; do
+  pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
+done
+```

@@ -7,6 +7,7 @@
 \usepackage{microtype}
 \usepackage[hmargin=1.35in,vmargin=1.20in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \hypersetup{
   pdftitle={Sun's Conjecture 5.18 and the shifted Almkvist-Guillera series}
 }
@@ -39,6 +40,7 @@ We isolate the contribution of this endpoint and evaluate the remaining
 integral by computing the Mellin transform of a difference of squares
 of Gauss hypergeometric functions. The vanishing linear coefficient
 also gives the harmonic-number identity in Sun's Conjecture 60(i).
+Both results have been formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -699,15 +701,24 @@ $\psi(6n+1)-\psi(n+1)=H_{6n}-H_n$ gives
 $S'(0)=2T-6\log(10)S(0)$. The claim follows from \eqref{eq:main}.
 \end{proof}
 
-\section*{Use of artificial intelligence and computational checks}
+\section*{Formal verification and authorship}
+The \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/Manuscript.lean}{Lean proof} follows the triangular
+summation, the two branches, the endpoint correction and the Mellin
+transform in this paper. In the namespace \texttt{Sun518.MS},
+\texttt{sun\_conjecture\_5\_18} proves \eqref{eq:values},
+\texttt{main\_expansion} proves \eqref{eq:main} for complex shifts and
+\texttt{harmonic\_identity} proves Corollary~\ref{cor:harmonic}.
+The \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/AuditManuscript.lean}{statement audit} includes the gamma
+quotient and Mathlib's Riemann zeta function. With Lean~4.24.0 and
+Mathlib~v4.24.0, the \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/d6aeb99fa5422468d062148b4f3318378ddeaf06/lean/ReplayManuscript.lean}{replay script}
+checks the proof dependencies and rechecks the local declarations with
+external libraries preloaded. An \href{https://github.com/nogongpal-pixel/Sun-Conjecture-5.24-5.18-paper/blob/bff1d1d1c5c65a508b65efecfb98fb05c056e2c6/lean/Sun518/README.md}{earlier
+Lean proof} derives the expansion using a different argument.
 
-Drawing on the cited sources, OpenAI Codex developed the entire
-proof presented here, wrote the manuscript, reviewed the argument,
-and wrote and ran the verification scripts. The checks included symbolic identities in
-SymPy, numerical integration with mpmath, and interval calculations
-using Arb through python-flint. The proof is analytic and uses no
-numerical assumptions. The argument for the shifted series has
-not undergone independent human review or formal verification.
+The author requested this investigation. OpenAI Codex developed the
+argument, wrote the manuscript and Lean proofs, and ran symbolic and
+numerical checks with SymPy, mpmath and Arb. Independent human review
+is pending.
 
 \begin{thebibliography}{9}
 
